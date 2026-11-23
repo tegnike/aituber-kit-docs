@@ -82,7 +82,7 @@ For details on restricted features, see [Restricted Mode](/en/guide/restricted-m
 
 Enable `NEXT_PUBLIC_DEMO_MODE` to display notices for demo users on the introduction and settings screens. From v2.78.0, it also disables GPT-Live, the Realtime API, audio mode, and OpenAI TTS. If OpenAI TTS was selected, the voice engine switches to Aivis Cloud API. This is a display setting and is separate from the API access control setting `AITUBERKIT_SERVER_SECRET_ACCESS_MODE="demo"`.
 
-When deploying under a subpath, such as on GitHub Pages, set `NEXT_PUBLIC_BASE_PATH` to the base path including the leading `/`.
+When deploying under a subpath, such as on GitHub Pages, set `BASE_PATH` to the base path including the leading `/`. `NEXT_PUBLIC_BASE_PATH`, which is used on the client side, is set automatically from `BASE_PATH` at build time, so you do not need to set it yourself.
 
 **Environment Variables**:
 
@@ -92,7 +92,7 @@ When deploying under a subpath, such as on GitHub Pages, set `NEXT_PUBLIC_BASE_P
 NEXT_PUBLIC_DEMO_MODE="false"
 
 # Base path for subpath deployment (e.g. /aituber-kit)
-NEXT_PUBLIC_BASE_PATH=""
+BASE_PATH=""
 ```
 
 ## Live2D Features
@@ -209,6 +209,13 @@ You can set whether to display the control panel in the upper right corner of th
 The settings screen can also be displayed using the shortcut `Cmd + .` on Mac or `Ctrl + .` on Windows.
 If you are using a smartphone, you can also display it by long-pressing the top left corner of the screen (about 1 second).
 :::
+
+From v2.64.0, you can change this shortcut with the settings toggle shortcut item in the basic settings. Select the field and press the key or key combination you want to assign. You can restore the default key with the reset button. On smartphones and tablets, it is available only when an external keyboard is connected.
+
+```bash
+# Settings toggle shortcut (Mod means Ctrl or Cmd)
+NEXT_PUBLIC_SETTINGS_TOGGLE_SHORTCUT=Mod+Period
+```
 
 **Environment Variables**:
 

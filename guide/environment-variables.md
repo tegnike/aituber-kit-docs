@@ -34,7 +34,7 @@ NEXT_PUBLIC_RESTRICTED_MODE="false"
 NEXT_PUBLIC_DEMO_MODE="false"
 
 # GitHub Pages等のサブパス公開時に使うベースパス
-NEXT_PUBLIC_BASE_PATH=""
+BASE_PATH=""
 
 # Live2D機能の有効/無効（true/false）
 NEXT_PUBLIC_LIVE2D_ENABLED="false"
@@ -57,6 +57,9 @@ NEXT_PUBLIC_SHOW_CONTROL_PANEL=true
 # 入力フォーム表示設定（true/false）
 NEXT_PUBLIC_SHOW_INPUT_FORM=true
 
+# 設定画面の表示・非表示ショートカット（ModはCtrlまたはCmd）
+NEXT_PUBLIC_SETTINGS_TOGGLE_SHORTCUT=Mod+Period
+
 # カラーテーマ設定（default, cool, mono, ocean, forest, sunset）
 NEXT_PUBLIC_COLOR_THEME=default
 ```
@@ -71,7 +74,7 @@ NEXT_PUBLIC_COLOR_THEME=default
 # キャラクター名
 NEXT_PUBLIC_CHARACTER_NAME=ニケちゃん
 
-# 使用するモデルタイプ（vrm, live2d, pngtuber）
+# 使用するモデルタイプ（vrm, live2d, pngtuber, livliv）
 NEXT_PUBLIC_MODEL_TYPE=vrm
 
 # ユーザー表示名
@@ -139,6 +142,18 @@ NEXT_PUBLIC_PNGTUBER_CHROMA_KEY_TOLERANCE=50
 NEXT_PUBLIC_PNGTUBER_SCALE=1.0
 NEXT_PUBLIC_PNGTUBER_OFFSET_X=0
 NEXT_PUBLIC_PNGTUBER_OFFSET_Y=0
+```
+
+### LivLiv設定
+
+```bash
+# LivLivモデル（.livliv）のパス。空なら未選択
+NEXT_PUBLIC_SELECTED_LIVLIV_PATH=""
+
+# LivLiv位置・サイズ設定（位置は画面の幅・高さに対する割合）
+NEXT_PUBLIC_LIVLIV_SCALE="1.0"
+NEXT_PUBLIC_LIVLIV_OFFSET_X="0"
+NEXT_PUBLIC_LIVLIV_OFFSET_Y="0"
 ```
 
 ### メモリ設定
@@ -412,7 +427,7 @@ NEXT_PUBLIC_EXTERNAL_LINKAGE_URL="ws://localhost:8000/ws"
 ```bash
 # 使用する音声合成エンジン
 # voicevox, koeiromap, google, stylebertvits2, aivis_speech, aivis_cloud_api,
-# gsvitts, elevenlabs, cartesia, openai, azure
+# gsvitts, elevenlabs, cartesia, waffle, openai, azure
 NEXT_PUBLIC_SELECT_VOICE=voicevox
 
 # VOICEVOX
@@ -518,6 +533,14 @@ CARTESIA_API_KEY=""
 # モデルID / model ID
 NEXT_PUBLIC_CARTESIA_VOICE_ID=""
 
+# Waffle (Aniwaffle)
+# APIキー
+ANIWAFFLE_API_KEY=""
+# ボイスID（空なら ANIWAFFLE_VOICE_ID、なければ内蔵ボイス「凪」）
+NEXT_PUBLIC_ANIWAFFLE_VOICE_ID=""
+# サーバー側のボイスID（設定画面のボイスIDが空のときに使用）
+ANIWAFFLE_VOICE_ID=""
+
 # OpenAI TTS
 # APIキー
 OPENAI_TTS_KEY=""
@@ -557,6 +580,9 @@ NEXT_PUBLIC_SHOW_SILENCE_PROGRESS_BAR=true
 
 # 常時マイク入力モード（true/false）
 NEXT_PUBLIC_CONTINUOUS_MIC_LISTENING_MODE=false
+
+# 音声入力ショートカット（例: Alt, Control+Space）
+NEXT_PUBLIC_VOICE_INPUT_SHORTCUT=Alt
 
 # OpenAI APIキー（OpenAI文字起こし用）
 NEXT_PUBLIC_OPENAI_KEY=

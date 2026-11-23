@@ -233,6 +233,7 @@ export default defineConfig({
                 { text: 'VRM', link: '/guide/character/vrm' },
                 { text: 'Live2D', link: '/guide/character/live2d' },
                 { text: 'PNGTuber', link: '/guide/character/pngtuber' },
+                { text: 'LivLiv', link: '/guide/character/livliv' },
               ],
             },
             {
@@ -371,6 +372,7 @@ export default defineConfig({
                 { text: 'VRM', link: '/en/guide/character/vrm' },
                 { text: 'Live2D', link: '/en/guide/character/live2d' },
                 { text: 'PNGTuber', link: '/en/guide/character/pngtuber' },
+                { text: 'LivLiv', link: '/en/guide/character/livliv' },
               ],
             },
             {
@@ -505,6 +507,7 @@ export default defineConfig({
                 { text: 'VRM', link: '/zh/guide/character/vrm' },
                 { text: 'Live2D', link: '/zh/guide/character/live2d' },
                 { text: 'PNGTuber', link: '/zh/guide/character/pngtuber' },
+                { text: 'LivLiv', link: '/zh/guide/character/livliv' },
               ],
             },
             {

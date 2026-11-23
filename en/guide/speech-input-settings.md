@@ -45,6 +45,7 @@ The following microphone input methods are available:
 
    - Hold down the Alt key (Option on Mac) to accept voice input.
    - Release the key when you finish speaking to send the request.
+   - From v2.64.0, you can change the key with the voice input shortcut setting (environment variable: `NEXT_PUBLIC_VOICE_INPUT_SHORTCUT`, e.g. `Alt`, `Control+Space`). In text input fields, character keys without a modifier key do not respond.
 
 2. **Using the microphone button**
    - Click the microphone button at the bottom of the screen to start voice input.

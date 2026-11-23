@@ -82,7 +82,7 @@ NEXT_PUBLIC_RESTRICTED_MODE="false"
 
 启用 `NEXT_PUBLIC_DEMO_MODE` 后，介绍页面和设置页面会显示演示使用注意事项。从v2.78.0起，还会禁用GPT-Live、实时API、音频模式和OpenAI TTS。如果之前选择了OpenAI TTS，则会切换为Aivis Cloud API。此项是独立于API访问控制 `AITUBERKIT_SERVER_SECRET_ACCESS_MODE="demo"` 的显示设置。
 
-部署到GitHub Pages等子路径时，请在 `NEXT_PUBLIC_BASE_PATH` 中设置包含开头 `/` 的基础路径。
+部署到GitHub Pages等子路径时，请在 `BASE_PATH` 中设置包含开头 `/` 的基础路径。客户端使用的 `NEXT_PUBLIC_BASE_PATH` 会在构建时根据 `BASE_PATH` 自动设置，无需单独设置。
 
 **环境变量**:
 
@@ -92,7 +92,7 @@ NEXT_PUBLIC_RESTRICTED_MODE="false"
 NEXT_PUBLIC_DEMO_MODE="false"
 
 # 子路径部署的基础路径（例如: /aituber-kit）
-NEXT_PUBLIC_BASE_PATH=""
+BASE_PATH=""
 ```
 
 ## Live2D功能
@@ -209,6 +209,13 @@ NEXT_PUBLIC_SHOW_INPUT_FORM=true
 设置界面也可以通过Mac上的`Cmd + .`或Windows上的`Ctrl + .`快捷键显示。
 如果您使用智能手机，也可以通过长按屏幕左上角（约1秒）来显示。
 :::
+
+从v2.64.0起，可以在基本设置的“显示/隐藏设置界面的快捷键”项目中更改此快捷键。选中输入栏后，按下要分配的按键或组合键即可。可以通过重置按钮恢复为默认按键。在智能手机和平板电脑上，仅在连接了外接键盘时可用。
+
+```bash
+# 显示/隐藏设置界面的快捷键（Mod表示Ctrl或Cmd）
+NEXT_PUBLIC_SETTINGS_TOGGLE_SHORTCUT=Mod+Period
+```
 
 **环境变量**:
 

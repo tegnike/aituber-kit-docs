@@ -7,7 +7,7 @@ Voice synthesis settings allow you to configure settings related to AI character
 ```bash
 # Voice synthesis engine to use
 # voicevox, koeiromap, google, stylebertvits2, aivis_speech, aivis_cloud_api,
-# gsvitts, elevenlabs, cartesia, openai, azure
+# gsvitts, elevenlabs, cartesia, waffle, openai, azure
 NEXT_PUBLIC_SELECT_VOICE=voicevox
 ```
 
@@ -28,6 +28,7 @@ Select the voice synthesis engine that your AI character will use. The following
 - GSVI TTS: Customizable voice synthesis engine
 - ElevenLabs: High-quality voice synthesis service supporting multiple languages
 - Cartesia: High-quality voice synthesis service
+- Waffle (Aniwaffle): Expressive voice synthesis service specialized for Japanese (v2.82.0 and later)
 - OpenAI TTS: OpenAI's voice synthesis service supporting multiple languages
 - Azure TTS: Microsoft Azure's multilingual voice synthesis service
 
@@ -304,6 +305,45 @@ Set the API key for using Cartesia API. You can obtain the API key from [Cartesi
 
 ### Model ID
 Set the model ID of the voice to use. You can check the models from [here](https://docs.cartesia.ai/api-reference/voices/list).
+
+## Waffle (Aniwaffle) (v2.82.0 and later)
+
+```bash
+# API key
+ANIWAFFLE_API_KEY=""
+# Voice ID (falls back to ANIWAFFLE_VOICE_ID, then the built-in voice "Nagi")
+NEXT_PUBLIC_ANIWAFFLE_VOICE_ID=""
+# Server-side voice ID (used when the voice ID in settings is empty)
+ANIWAFFLE_VOICE_ID=""
+```
+
+[Waffle](https://aniwaffle.com) is an expressive voice synthesis API from Aniwaffle that is specialized for Japanese.
+
+### API Key
+
+Set the API key for using the Waffle API. You can obtain the API key from [Aniwaffle](https://aniwaffle.com). If you do not enter one on the settings screen, the server-side `ANIWAFFLE_API_KEY` is used.
+
+### Voice Type Selection
+
+Enter the API key and press "Update Speaker List" to fetch the voices available to that API key from Waffle and choose one from the dropdown. If an API key is already entered, the list is also fetched when you open the settings screen.
+
+### Voice ID
+
+You can also enter the voice ID directly. If it is left empty, the server-side environment variable `ANIWAFFLE_VOICE_ID` is used, and if that is not set either, the built-in voice "Nagi" (`builtin_voice_062`) is used.
+
+To use another voice, open the voice in Aniwaffle Studio and copy its ID with "More actions › Copy ID". For details, see the [Waffle voice documentation](https://aniwaffle.com/docs/voices).
+
+### Emotions and Sound Tags
+
+The character's emotion is reflected in the voice acting automatically. `happy` / `angry` / `sad` / `surprised` are sent as Waffle emotion tags, and `neutral` / `relaxed` are read without a tag.
+
+The following sound tags in the conversation text are passed to Waffle as they are. Any other tags in the `[...]` or `<...>` form are removed before sending.
+
+`[sighing]` `[gasping]` `[panting]` `[sniffing]` `[laughing]` `[groaning]` `[crying]` `[coughing]`
+
+::: tip
+Requests that use the server-side `ANIWAFFLE_API_KEY` / `ANIWAFFLE_VOICE_ID` are subject to the access control described in [Server-Side Secret Environment Variables](/en/guide/ai/model-provider#server-side-secret-environment-variables). Requests that send your own API key from the settings screen are not.
+:::
 
 ## OpenAI TTS
 

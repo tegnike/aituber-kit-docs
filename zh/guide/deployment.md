@@ -87,10 +87,10 @@ CMD ["npx", "next", "start"]
 
 ### 部署到子路径
 
-部署到GitHub Pages等非域名根目录的子路径时，请在构建前设置 `NEXT_PUBLIC_BASE_PATH`。
+部署到GitHub Pages等非域名根目录的子路径时，请在构建前设置 `BASE_PATH`。
 
 ```bash
-NEXT_PUBLIC_BASE_PATH="/aituber-kit"
+BASE_PATH="/aituber-kit"
 ```
 
 ## 安全注意事项

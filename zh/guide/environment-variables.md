@@ -34,7 +34,7 @@ NEXT_PUBLIC_RESTRICTED_MODE="false"
 NEXT_PUBLIC_DEMO_MODE="false"
 
 # 部署到GitHub Pages等子路径时使用的基础路径
-NEXT_PUBLIC_BASE_PATH=""
+BASE_PATH=""
 
 # Live2D功能的启用/禁用（true/false）
 NEXT_PUBLIC_LIVE2D_ENABLED="false"
@@ -57,6 +57,9 @@ NEXT_PUBLIC_SHOW_CONTROL_PANEL=true
 # 输入表单显示设置（true/false）
 NEXT_PUBLIC_SHOW_INPUT_FORM=true
 
+# 显示/隐藏设置界面的快捷键（Mod表示Ctrl或Cmd）
+NEXT_PUBLIC_SETTINGS_TOGGLE_SHORTCUT=Mod+Period
+
 # 颜色主题设置（default, cool, mono, ocean, forest, sunset）
 NEXT_PUBLIC_COLOR_THEME=default
 ```
@@ -71,7 +74,7 @@ NEXT_PUBLIC_COLOR_THEME=default
 # 角色名称
 NEXT_PUBLIC_CHARACTER_NAME=Nike-chan
 
-# 使用的模型类型（vrm, live2d, pngtuber）
+# 使用的模型类型（vrm, live2d, pngtuber, livliv）
 NEXT_PUBLIC_MODEL_TYPE=vrm
 
 # 用户显示名
@@ -139,6 +142,18 @@ NEXT_PUBLIC_PNGTUBER_CHROMA_KEY_TOLERANCE=50
 NEXT_PUBLIC_PNGTUBER_SCALE=1.0
 NEXT_PUBLIC_PNGTUBER_OFFSET_X=0
 NEXT_PUBLIC_PNGTUBER_OFFSET_Y=0
+```
+
+### LivLiv设置
+
+```bash
+# LivLiv模型（.livliv）的路径。为空表示未选择
+NEXT_PUBLIC_SELECTED_LIVLIV_PATH=""
+
+# LivLiv位置和大小设置（位置为相对于画面宽度/高度的比例）
+NEXT_PUBLIC_LIVLIV_SCALE="1.0"
+NEXT_PUBLIC_LIVLIV_OFFSET_X="0"
+NEXT_PUBLIC_LIVLIV_OFFSET_Y="0"
 ```
 
 ### 记忆设置
@@ -412,7 +427,7 @@ NEXT_PUBLIC_EXTERNAL_LINKAGE_URL="ws://localhost:8000/ws"
 ```bash
 # 使用的语音合成引擎
 # voicevox, koeiromap, google, stylebertvits2, aivis_speech, aivis_cloud_api,
-# gsvitts, elevenlabs, cartesia, openai, azure
+# gsvitts, elevenlabs, cartesia, waffle, openai, azure
 NEXT_PUBLIC_SELECT_VOICE=voicevox
 
 # VOICEVOX
@@ -518,6 +533,14 @@ CARTESIA_API_KEY=""
 # 模型ID / model ID
 NEXT_PUBLIC_CARTESIA_VOICE_ID=""
 
+# Waffle (Aniwaffle)
+# API密钥
+ANIWAFFLE_API_KEY=""
+# 语音ID（为空时使用 ANIWAFFLE_VOICE_ID，仍未设置则使用内置语音“凪”）
+NEXT_PUBLIC_ANIWAFFLE_VOICE_ID=""
+# 服务器端的语音ID（设置界面的语音ID为空时使用）
+ANIWAFFLE_VOICE_ID=""
+
 # OpenAI TTS
 # API密钥
 OPENAI_TTS_KEY=""
@@ -557,6 +580,9 @@ NEXT_PUBLIC_SHOW_SILENCE_PROGRESS_BAR=true
 
 # 连续麦克风输入模式（true/false）
 NEXT_PUBLIC_CONTINUOUS_MIC_LISTENING_MODE=false
+
+# 语音输入快捷键（例如: Alt, Control+Space）
+NEXT_PUBLIC_VOICE_INPUT_SHORTCUT=Alt
 
 # OpenAI API密钥（用于OpenAI转录）
 NEXT_PUBLIC_OPENAI_KEY=

@@ -52,6 +52,8 @@ NEXT_PUBLIC_RESTRICTED_MODE="false"
 
 ::: info
 VRM、Live2D和PNGTuber模型的**选择**功能可用。您可以从注册为预设的模型中进行选择。
+
+LivLiv（v2.82.0及以后）不附带模型，因此在限制模式下 `public/livliv` 的模型列表（`/api/get-livliv-list`）为空。在浏览器中打开 `.livliv` 文件以及从LivLiv角色列表中选择的功能仍然可用。
 :::
 
 ### 语音合成设置

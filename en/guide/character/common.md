@@ -2,7 +2,7 @@
 
 ## Overview
 
-In the character settings screen, you can set the AI character's name, the model to use (VRM, Live2D, or PNGTuber), and the character prompt.
+In the character settings screen, you can set the AI character's name, the model to use (VRM, Live2D, PNGTuber, or LivLiv), and the character prompt.
 
 **Environment Variables**:
 
@@ -10,7 +10,7 @@ In the character settings screen, you can set the AI character's name, the model
 # Character name
 NEXT_PUBLIC_CHARACTER_NAME=Nike-chan
 
-# Model type to use (vrm, live2d, or pngtuber)
+# Model type to use (vrm, live2d, pngtuber, or livliv)
 NEXT_PUBLIC_MODEL_TYPE=vrm
 
 # User display name
@@ -40,11 +40,12 @@ However, this name is not used when generating AI responses. It needs to be set 
 
 ## Selecting the Character Model
 
-You can select "VRM", "Live2D", or "PNGTuber" as the character's model type. The setting items change depending on the model type.
+You can select "VRM", "Live2D", "PNGTuber", or "LivLiv" (v2.82.0 and later) as the character's model type. The setting items change depending on the model type.
 
 - [VRM Settings](./vrm.md)
 - [Live2D Settings](./live2d.md)
 - [PNGTuber Settings](./pngtuber.md)
+- [LivLiv Settings](./livliv.md)
 
 ## Character Position
 

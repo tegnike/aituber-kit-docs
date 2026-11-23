@@ -94,6 +94,9 @@ The available reasoning levels vary depending on the model.
 - **medium**: Standard reasoning
 - **high**: Deep reasoning (high accuracy but slower)
 - **xhigh**: Extra-deep reasoning (supported models only)
+- **max**: Maximum reasoning (supported models only, v2.81.0 and later)
+
+When reasoning mode is on and the selected model does not accept the saved reasoning level, a value that the model supports (`medium`, otherwise `high`, and so on) is sent instead.
 
 For Ollama, reasoning-capable models and custom models can use `none` / `low` / `medium` / `high`.
 

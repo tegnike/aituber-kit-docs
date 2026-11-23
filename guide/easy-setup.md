@@ -45,7 +45,7 @@ AIサービス、APIキー、モデルなど、会話を始めるために必要
 
 キャラクターが発話に使う音声合成エンジンと、発話に必要な最低限の項目を設定します。
 
-対応エンジンは、VOICEVOX、Koeiromap、Google Text-to-Speech、Style-Bert-VITS2、AivisSpeech、Aivis Cloud API、GSVI TTS、ElevenLabs、Cartesia、OpenAI TTS、Azure TTSです。
+対応エンジンは、VOICEVOX、Koeiromap、Google Text-to-Speech、Style-Bert-VITS2、AivisSpeech、Aivis Cloud API、GSVI TTS、ElevenLabs、Cartesia、Waffle、OpenAI TTS、Azure TTSです。
 
 選択したエンジンに応じて、サーバーURL、APIキー、話者、モデルID、モデルUUID、スタイルIDまたはスタイル名、Voice ID、TTSモデルなどが表示されます。たとえばVOICEVOXではサーバーURLと話者、Aivis Cloud APIではAPIキー、モデルUUID、スタイルを設定できます。
 

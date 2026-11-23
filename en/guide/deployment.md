@@ -89,10 +89,10 @@ CMD ["npx", "next", "start"]
 
 ### Deploying Under a Subpath
 
-When deploying under a subpath instead of the domain root, such as on GitHub Pages, set `NEXT_PUBLIC_BASE_PATH` before building.
+When deploying under a subpath instead of the domain root, such as on GitHub Pages, set `BASE_PATH` before building.
 
 ```bash
-NEXT_PUBLIC_BASE_PATH="/aituber-kit"
+BASE_PATH="/aituber-kit"
 ```
 
 Regardless of the deployment platform, keep the following in mind:

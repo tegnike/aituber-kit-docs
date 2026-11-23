@@ -7,7 +7,7 @@
 ```bash
 # 使用的语音合成引擎
 # voicevox, koeiromap, google, stylebertvits2, aivis_speech, aivis_cloud_api,
-# gsvitts, elevenlabs, cartesia, openai, azure
+# gsvitts, elevenlabs, cartesia, waffle, openai, azure
 NEXT_PUBLIC_SELECT_VOICE=voicevox
 ```
 
@@ -28,6 +28,7 @@ NEXT_PUBLIC_SELECT_VOICE=voicevox
 - GSVI TTS：可定制的语音合成引擎
 - ElevenLabs：支持多种语言的高质量语音合成服务
 - Cartesia：高质量语音合成服务
+- Waffle (Aniwaffle)：专注于日语、情感丰富的语音合成服务（v2.82.0及以后）
 - OpenAI TTS：OpenAI提供的支持多种语言的语音合成服务
 - Azure TTS：Microsoft Azure提供的多语言语音合成服务
 ## 语音测试
@@ -303,6 +304,45 @@ NEXT_PUBLIC_CARTESIA_VOICE_ID=""
 
 ### 模型ID
 设置要使用的语音模型ID。您可以从[这里](https://docs.cartesia.ai/api-reference/voices/list)查看模型。
+
+## Waffle (Aniwaffle)（v2.82.0及以后）
+
+```bash
+# API密钥
+ANIWAFFLE_API_KEY=""
+# 语音ID（为空时使用 ANIWAFFLE_VOICE_ID，仍未设置则使用内置语音“凪”）
+NEXT_PUBLIC_ANIWAFFLE_VOICE_ID=""
+# 服务器端的语音ID（设置界面的语音ID为空时使用）
+ANIWAFFLE_VOICE_ID=""
+```
+
+[Waffle](https://aniwaffle.com)是Aniwaffle提供的专注于日语、情感丰富的语音合成API。
+
+### API密钥
+
+设置使用Waffle API的API密钥。您可以从[Aniwaffle](https://aniwaffle.com)获取API密钥。如果未在设置界面中输入，则使用服务器端的 `ANIWAFFLE_API_KEY`。
+
+### 选择语音类型
+
+输入API密钥并点击“更新说话者列表”后，会从Waffle获取该API密钥可用的语音列表，并可从下拉菜单中选择。如果已输入API密钥，打开设置界面时也会获取列表。
+
+### 语音ID
+
+也可以直接输入语音ID。留空时使用服务器端环境变量 `ANIWAFFLE_VOICE_ID`，如果该变量也未设置，则使用内置语音“凪”（`builtin_voice_062`）。
+
+要使用其他语音，请在Aniwaffle的Studio中打开语音，通过“More actions › Copy ID”复制ID。详情请参阅[Waffle语音文档](https://aniwaffle.com/docs/voices)。
+
+### 情感表达与声音标签
+
+角色的情感会自动反映到语音表演中。`happy` / `angry` / `sad` / `surprised` 会作为Waffle的情感标签发送，`neutral` / `relaxed` 则不带标签朗读。
+
+对话文本中包含的以下声音标签会原样传递给Waffle。其他 `[...]` 或 `<...>` 形式的标签会在发送前移除。
+
+`[sighing]` `[gasping]` `[panting]` `[sniffing]` `[laughing]` `[groaning]` `[crying]` `[coughing]`
+
+::: tip
+使用服务器端 `ANIWAFFLE_API_KEY` / `ANIWAFFLE_VOICE_ID` 的请求会受到[服务器端保密环境变量](/zh/guide/ai/model-provider#服务器端保密环境变量)的访问控制。在设置界面中输入了自己的API密钥时不受此限制。
+:::
 
 ## OpenAI TTS
 

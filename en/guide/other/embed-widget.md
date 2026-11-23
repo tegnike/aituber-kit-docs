@@ -93,10 +93,11 @@ You can pass these values through `data-*` attributes or `mount()` options. Use 
 | `characterName` | Character name |
 | `userDisplayName` | User display name |
 | `systemPrompt` | System prompt |
-| `modelType` | `vrm`, `live2d`, or `pngtuber` |
+| `modelType` | `vrm`, `live2d`, `pngtuber`, or `livliv` (v2.82.0 and later) |
 | `selectedVrmPath` | VRM model path |
 | `selectedLive2DPath` | Live2D model path |
 | `selectedPNGTuberPath` | PNGTuber model path |
+| `selectedLivlivPath` | LivLiv model path (v2.82.0 and later) |
 | `showAssistantText` | Assistant text visibility |
 | `showCharacterName` | Character name visibility |
 | `showPresetQuestions` | Preset question visibility |

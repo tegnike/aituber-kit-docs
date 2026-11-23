@@ -52,6 +52,8 @@ The following features work normally even in restricted mode.
 
 ::: info
 VRM, Live2D, and PNGTuber model **selection** is available. You can choose from models registered as presets.
+
+LivLiv (v2.82.0 and later) does not bundle any models, so in restricted mode the model list for `public/livliv` (`/api/get-livliv-list`) is empty. Opening a `.livliv` file in the browser and choosing from the LivLiv character list are still available.
 :::
 
 ### Voice Settings

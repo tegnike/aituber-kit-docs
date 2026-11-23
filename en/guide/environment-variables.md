@@ -34,7 +34,7 @@ NEXT_PUBLIC_RESTRICTED_MODE="false"
 NEXT_PUBLIC_DEMO_MODE="false"
 
 # Base path for subpath deployment, such as GitHub Pages
-NEXT_PUBLIC_BASE_PATH=""
+BASE_PATH=""
 
 # Enable/disable Live2D feature (true/false)
 NEXT_PUBLIC_LIVE2D_ENABLED="false"
@@ -57,6 +57,9 @@ NEXT_PUBLIC_SHOW_CONTROL_PANEL=true
 # Input form display setting (true/false)
 NEXT_PUBLIC_SHOW_INPUT_FORM=true
 
+# Settings toggle shortcut (Mod means Ctrl or Cmd)
+NEXT_PUBLIC_SETTINGS_TOGGLE_SHORTCUT=Mod+Period
+
 # Color theme setting (default, cool, mono, ocean, forest, sunset)
 NEXT_PUBLIC_COLOR_THEME=default
 ```
@@ -71,7 +74,7 @@ For details, see [Character Settings](/guide/character/common).
 # Character name
 NEXT_PUBLIC_CHARACTER_NAME=Nike-chan
 
-# Model type to use (vrm, live2d, or pngtuber)
+# Model type to use (vrm, live2d, pngtuber, or livliv)
 NEXT_PUBLIC_MODEL_TYPE=vrm
 
 # User display name
@@ -139,6 +142,18 @@ NEXT_PUBLIC_PNGTUBER_CHROMA_KEY_TOLERANCE=50
 NEXT_PUBLIC_PNGTUBER_SCALE=1.0
 NEXT_PUBLIC_PNGTUBER_OFFSET_X=0
 NEXT_PUBLIC_PNGTUBER_OFFSET_Y=0
+```
+
+### LivLiv Settings
+
+```bash
+# Path to a LivLiv model (.livliv). Empty until one is chosen
+NEXT_PUBLIC_SELECTED_LIVLIV_PATH=""
+
+# LivLiv position and size settings (position is a share of the screen width / height)
+NEXT_PUBLIC_LIVLIV_SCALE="1.0"
+NEXT_PUBLIC_LIVLIV_OFFSET_X="0"
+NEXT_PUBLIC_LIVLIV_OFFSET_Y="0"
 ```
 
 ### Memory Settings
@@ -411,7 +426,7 @@ For details, see [Voice Synthesis Settings](/guide/voice-settings).
 ```bash
 # Voice synthesis engine to use
 # voicevox, koeiromap, google, stylebertvits2, aivis_speech, aivis_cloud_api,
-# gsvitts, elevenlabs, cartesia, openai, azure
+# gsvitts, elevenlabs, cartesia, waffle, openai, azure
 NEXT_PUBLIC_SELECT_VOICE=voicevox
 
 # VOICEVOX
@@ -517,6 +532,14 @@ CARTESIA_API_KEY=""
 # Model ID / model ID
 NEXT_PUBLIC_CARTESIA_VOICE_ID=""
 
+# Waffle (Aniwaffle)
+# API key
+ANIWAFFLE_API_KEY=""
+# Voice ID (falls back to ANIWAFFLE_VOICE_ID, then the built-in voice "Nagi")
+NEXT_PUBLIC_ANIWAFFLE_VOICE_ID=""
+# Server-side voice ID (used when the voice ID in settings is empty)
+ANIWAFFLE_VOICE_ID=""
+
 # OpenAI TTS
 # API key
 OPENAI_TTS_KEY=""
@@ -556,6 +579,9 @@ NEXT_PUBLIC_SHOW_SILENCE_PROGRESS_BAR=true
 
 # Continuous microphone input mode (true/false)
 NEXT_PUBLIC_CONTINUOUS_MIC_LISTENING_MODE=false
+
+# Voice input shortcut (e.g. Alt, Control+Space)
+NEXT_PUBLIC_VOICE_INPUT_SHORTCUT=Alt
 
 # OpenAI API key (for OpenAI transcription)
 NEXT_PUBLIC_OPENAI_KEY=

@@ -82,7 +82,7 @@ NEXT_PUBLIC_RESTRICTED_MODE="false"
 
 `NEXT_PUBLIC_DEMO_MODE` を有効にすると、紹介画面と設定画面にデモ利用時の注意事項を表示します。v2.78.0以降は、GPT-Live、リアルタイムAPI、オーディオモード、OpenAI TTSも無効になります。OpenAI TTSを選択していた場合は、Aivis Cloud APIに切り替わります。これはAPIアクセス制御の `AITUBERKIT_SERVER_SECRET_ACCESS_MODE="demo"` とは別の表示設定です。
 
-GitHub Pagesなどのサブパスで公開する場合は、`NEXT_PUBLIC_BASE_PATH` に先頭の `/` を含むベースパスを設定します。
+GitHub Pagesなどのサブパスで公開する場合は、`BASE_PATH` に先頭の `/` を含むベースパスを設定します。クライアント側で使う `NEXT_PUBLIC_BASE_PATH` は、ビルド時に `BASE_PATH` から自動で設定されるため、個別に設定する必要はありません。
 
 **環境変数**:
 
@@ -92,7 +92,7 @@ GitHub Pagesなどのサブパスで公開する場合は、`NEXT_PUBLIC_BASE_PA
 NEXT_PUBLIC_DEMO_MODE="false"
 
 # サブパス公開時のベースパス（例: /aituber-kit）
-NEXT_PUBLIC_BASE_PATH=""
+BASE_PATH=""
 ```
 
 ## Live2D機能
@@ -209,6 +209,13 @@ NEXT_PUBLIC_SHOW_INPUT_FORM=true
 設定画面は Mac では `Cmd + .`、Windows では `Ctrl + .` のショートカットでも表示できます。
 スマートフォンをご利用の場合は、画面左上を長押し（約1秒）でも表示可能です。
 :::
+
+v2.64.0以降では、このショートカットを基本設定の「設定画面の表示・非表示ショートカット」で変更できます。欄を選択して、割り当てたいキーまたはキーの組み合わせを押してください。「初期設定に戻す」で既定のキーに戻せます。スマートフォンやタブレットでは、外付けキーボードを接続している場合のみ使用できます。
+
+```bash
+# 設定画面の表示・非表示ショートカット（ModはCtrlまたはCmd）
+NEXT_PUBLIC_SETTINGS_TOGGLE_SHORTCUT=Mod+Period
+```
 
 **環境変数**:
 

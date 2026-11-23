@@ -10,17 +10,17 @@ AITuberKit支持以下AI服务：
 
 ![AI服务设置](/images/ai_settings_m4d8q.webp)
 
-- OpenAI - 提供GPT-5.6、GPT-5.5、GPT-5.4、GPT-5.3、GPT-5.2、GPT-5.1、GPT-4.1等高性能模型
-- Anthropic - 提供Claude Opus 4.6、Claude Sonnet 4.6等
-- Google Gemini - 提供Gemini 3.1、Gemini 3、Gemini 2.5系列等
+- OpenAI - 提供GPT-6.1、GPT-6、GPT-5.6、GPT-5.5、GPT-5.4等高性能模型
+- Anthropic - 提供Claude Fable 5、Claude Opus 5、Claude Sonnet 5、Claude 4系列等
+- Google Gemini - 提供Gemini 4、Gemini 3、Gemini 2.5系列等
 - Azure OpenAI - Azure平台上的OpenAI模型
 - xAI - 提供Grok模型
 - Groq - 提供专注于快速推理的各种模型
 - Cohere - 提供Command-R系列
 - Mistral AI - 提供Mistral Large、Open Mistral等
-- Perplexity - 提供Sonar系列
+- Perplexity - 提供Agent API的预设（fast〜xhigh）
 - Fireworks - 提供Llama、Mixtral等的优化实现
-- DeepSeek - 提供DeepSeek Chat、DeepSeek Reasoner
+- DeepSeek - 提供DeepSeek V4系列
 - OpenRouter - 提供广泛的模型
 - OrcaRouter - 提供广泛的模型（v2.79.0及以后）
 - API Route - 通过OpenAI兼容API提供广泛的模型（v2.79.0及以后）
@@ -50,6 +50,12 @@ OPENAI_API_KEY=sk-...
 
 **支持的模型**:
 
+- gpt-6.1-sol
+- gpt-6.1-terra
+- gpt-6-astra
+- gpt-6-sol
+- gpt-6-luna
+- gpt-5.6
 - gpt-5.6-sol
 - gpt-5.6-terra
 - gpt-5.6-luna
@@ -123,14 +129,35 @@ ANTHROPIC_API_KEY=sk-ant-...
 
 **支持的模型**:
 
+- claude-fable-5-2
+- claude-fable-5-1
+- claude-fable-5
+- claude-opus-5-5
+- claude-opus-5
+- claude-sonnet-5-5
+- claude-sonnet-5
+- claude-haiku-5-5
+- claude-opus-4-8
+- claude-opus-4-7
 - claude-opus-4-6
 - claude-sonnet-4-6（默认）
 - claude-opus-4-5
+- claude-opus-4-5-20251101
 - claude-opus-4-1
+- claude-opus-4-1-20250805
 - claude-opus-4-0
+- claude-opus-4-20250514
 - claude-sonnet-4-5
+- claude-sonnet-4-5-20250929
 - claude-sonnet-4-0
+- claude-sonnet-4-20250514
 - claude-haiku-4-5
+- claude-haiku-4-5-20251001
+- claude-3-haiku-20240307
+
+::: tip 推理模式（v2.81.0及以后）
+claude-sonnet-4-6 / claude-opus-4-6 及之后的模型通过推理级别而不是推理令牌预算来调整思考量。claude-fable-5系列、claude-opus-5-5、claude-sonnet-5-5 始终会思考，即使关闭推理模式也无法禁用思考。claude-opus-5、claude-sonnet-5、claude-haiku-5-5 默认会思考，关闭推理模式后会禁用思考。
+:::
 
 **获取API密钥**:
 可以从[Anthropic控制台](https://console.anthropic.com)获取API密钥。
@@ -144,19 +171,50 @@ GOOGLE_API_KEY=...
 
 **支持的模型**:
 
+- gemini-4-hydrogen
+- gemini-4-argon
+- gemini-4-carbon
+- gemini-3.8-flash
+- gemini-3.7-flash
+- gemini-3.6-flash
 - gemini-3.5-flash
 - gemini-3.5-flash-lite
 - gemini-3.1-pro-preview
+- gemini-3.1-pro-preview-customtools
 - gemini-3.1-flash-image-preview
 - gemini-3.1-flash-lite-preview
+- gemini-3.1-flash-tts-preview
 - gemini-3-pro-preview
 - gemini-3-pro-image-preview
 - gemini-3-flash-preview
 - gemini-2.5-pro
 - gemini-2.5-flash（默认）
+- gemini-2.5-flash-image
 - gemini-2.5-flash-lite
-- gemini-2.5-flash-lite-preview-06-17
+- gemini-2.5-flash-preview-tts
+- gemini-2.5-pro-preview-tts
+- gemini-2.5-flash-native-audio-latest
+- gemini-2.5-flash-native-audio-preview-09-2025
+- gemini-2.5-flash-native-audio-preview-12-2025
+- gemini-2.5-computer-use-preview-10-2025
 - gemini-2.0-flash
+- gemini-2.0-flash-001
+- gemini-2.0-flash-lite
+- gemini-2.0-flash-lite-001
+- gemini-pro-latest
+- gemini-flash-latest
+- gemini-flash-lite-latest
+- deep-research-pro-preview-12-2025
+- nano-banana-pro-preview
+- gemini-nano-banana-2.1
+- aqa
+- gemini-robotics-er-1.5-preview
+- gemma-3-1b-it
+- gemma-3-4b-it
+- gemma-3n-e4b-it
+- gemma-3n-e2b-it
+- gemma-3-12b-it
+- gemma-3-27b-it
 
 **获取API密钥**:
 可以从[Google AI Studio](https://aistudio.google.com/app/apikey?hl=zh)获取API密钥。
@@ -175,7 +233,7 @@ NEXT_PUBLIC_DYNAMIC_RETRIEVAL_THRESHOLD=0.3
 ```
 
 ::: tip
-搜索接地功能适用于Google Gemini 3.5/3.1/3系列、Gemini 2.5系列和Gemini 2.0 Flash模型。
+搜索接地功能适用于Google Gemini 4系列、Gemini 3系列（3〜3.8）、Gemini 2.5系列和Gemini 2.0 Flash模型。
 :::
 
 ## Azure OpenAI
@@ -199,22 +257,18 @@ XAI_API_KEY=...
 
 **支持的模型**:
 
+- grok-4.7
+- grok-4.6
 - grok-4.5
-- grok-4-1-fast-reasoning
-- grok-4-1-fast-non-reasoning
-- grok-4-fast-non-reasoning
-- grok-4-fast-reasoning
-- grok-4.20-0309-non-reasoning
+- grok-4.3
 - grok-4.20-0309-reasoning
+- grok-4.20-0309-non-reasoning（默认）
 - grok-4.20-multi-agent-0309
-- grok-code-fast-1
-- grok-4（默认）
-- grok-4-0709
-- grok-4-latest
-- grok-3
-- grok-3-latest
-- grok-3-mini
-- grok-3-mini-latest
+- grok-build-0.1
+
+::: tip 模型迁移（v2.81.0及以后）
+grok-4、grok-4-fast系列、grok-4-1-fast系列、grok-3系列和 grok-code-fast-1 已从模型列表中移除。之前选择了这些模型的设置会自动切换到默认模型（作为自定义模型手动输入的情况除外）。
+:::
 
 **获取API密钥**:
 可以从[xAI仪表板](https://x.ai/api)获取API密钥。
@@ -228,26 +282,18 @@ GROQ_API_KEY=...
 
 **支持的模型**:
 
-- gemma2-9b-it
 - llama-3.1-8b-instant
 - llama-3.3-70b-versatile（默认）
-- meta-llama/llama-guard-4-12b
-- deepseek-r1-distill-llama-70b
-- meta-llama/llama-4-maverick-17b-128e-instruct
+- openai/gpt-oss-120b
+- openai/gpt-oss-20b
+- groq/compound
+- groq/compound-mini
 - meta-llama/llama-4-scout-17b-16e-instruct
 - meta-llama/llama-prompt-guard-2-22m
 - meta-llama/llama-prompt-guard-2-86m
-- moonshotai/kimi-k2-instruct-0905
+- openai/gpt-oss-safeguard-20b
 - qwen/qwen3-32b
-- llama-guard-3-8b
-- llama3-70b-8192
-- llama3-8b-8192
-- mixtral-8x7b-32768
-- qwen-qwq-32b
-- qwen-2.5-32b
-- deepseek-r1-distill-qwen-32b
-- openai/gpt-oss-20b
-- openai/gpt-oss-120b
+- qwen/qwen3.6-27b
 
 **获取API密钥**:
 可以从[Groq仪表板](https://console.groq.com/keys)获取API密钥。
@@ -263,6 +309,7 @@ COHERE_API_KEY=...
 
 - command-a-03-2025（默认）
 - command-a-reasoning-08-2025
+- command-a-vision-07-2025
 - command-r7b-12-2024
 - command-r-plus-04-2024
 - command-r-plus
@@ -286,22 +333,32 @@ MISTRALAI_API_KEY=...
 
 **支持的模型**:
 
-- pixtral-large-latest
-- mistral-large-latest（默认）
-- mistral-medium-latest
-- mistral-medium-2508
-- mistral-medium-2505
-- mistral-small-latest
-- magistral-small-2507
-- magistral-medium-2507
-- magistral-small-2506
-- magistral-medium-2506
 - ministral-3b-latest
 - ministral-8b-latest
-- pixtral-12b-2409
-- open-mistral-7b
-- open-mixtral-8x7b
-- open-mixtral-8x22b
+- ministral-14b-latest
+- mistral-large-latest（默认）
+- mistral-medium-latest
+- mistral-medium-3
+- mistral-large-2512
+- mistral-medium-2508
+- mistral-medium-2505
+- mistral-small-2506
+- pixtral-large-latest
+- mistral-medium-3.5
+- mistral-small-latest
+- mistral-small-2603
+- magistral-medium-latest
+- magistral-small-latest
+- magistral-medium-2509
+- magistral-small-2509
+- zai-glm-latest
+- zai-glm-5-3
+- zai-glm-5-3-flash
+- zai-glm-5
+
+::: tip 推理模式（v2.81.0及以后）
+mistral-small-latest / mistral-small-2603 可选择 `none` / `high` 推理级别，zai-glm系列可选择 `low` / `high` / `max`。magistral系列始终会推理，因此不会发送推理级别。
+:::
 
 **获取API密钥**:
 可以从[Mistral AI仪表板](https://console.mistral.ai/api-keys/)获取API密钥。
@@ -315,11 +372,23 @@ PERPLEXITY_API_KEY=...
 
 **支持的模型**:
 
-- sonar-deep-research
-- sonar-reasoning-pro
-- sonar-reasoning
-- sonar-pro（默认）
-- sonar
+- fast
+- low（默认）
+- medium
+- high
+- xhigh
+- perplexity/sonar
+
+::: tip 迁移到Agent API（v2.81.0及以后）
+Sonar API已于2026年9月27日终止，因此现在将Agent API的预设（`fast` / `low` / `medium` / `high` / `xhigh`）作为模型来选择。之前选择了Sonar模型的设置会按下表自动迁移。
+
+| 之前的模型 | 迁移目标 |
+| --- | --- |
+| sonar | fast |
+| sonar-pro | low |
+| sonar-reasoning / sonar-reasoning-pro | medium |
+| sonar-deep-research | high |
+:::
 
 **获取API密钥**:
 可以从[Perplexity仪表板](https://www.perplexity.ai/settings/api)获取API密钥。
@@ -333,16 +402,15 @@ FIREWORKS_API_KEY=...
 
 **支持的模型**:
 
-- accounts/fireworks/models/firefunction-v1
-- accounts/fireworks/models/deepseek-r1
+- accounts/fireworks/models/deepseek-v4p1-flash（默认）
 - accounts/fireworks/models/deepseek-v3
+- accounts/fireworks/models/llama-v3p3-70b-instruct
+- accounts/fireworks/models/llama-v3p2-3b-instruct
 - accounts/fireworks/models/llama-v3p1-405b-instruct
 - accounts/fireworks/models/llama-v3p1-8b-instruct
-- accounts/fireworks/models/llama-v3p2-3b-instruct
-- accounts/fireworks/models/llama-v3p3-70b-instruct
 - accounts/fireworks/models/mixtral-8x7b-instruct
-- accounts/fireworks/models/mixtral-8x7b-instruct-hf
 - accounts/fireworks/models/mixtral-8x22b-instruct
+- accounts/fireworks/models/mixtral-8x7b-instruct-hf
 - accounts/fireworks/models/qwen2p5-coder-32b-instruct
 - accounts/fireworks/models/qwen2p5-72b-instruct
 - accounts/fireworks/models/qwen-qwq-32b-preview
@@ -352,8 +420,12 @@ FIREWORKS_API_KEY=...
 - accounts/fireworks/models/yi-large
 - accounts/fireworks/models/kimi-k2-instruct
 - accounts/fireworks/models/kimi-k2-thinking
-- accounts/fireworks/models/kimi-k2p5
+- accounts/fireworks/models/kimi-k2p6
 - accounts/fireworks/models/minimax-m2
+
+::: tip 模型迁移（v2.81.0及以后）
+之前选择了 `accounts/fireworks/models/kimi-k2p5` 的设置会自动迁移到 `accounts/fireworks/models/kimi-k2p6`。
+:::
 
 **获取API密钥**:
 可以从[Fireworks仪表板](https://fireworks.ai/account/api-keys)获取API密钥。
@@ -367,8 +439,16 @@ DEEPSEEK_API_KEY=...
 
 **支持的模型**:
 
-- deepseek-chat
-- deepseek-reasoner
+- deepseek-flash（默认）
+- deepseek-v4-flash
+- deepseek-v4-pro
+- deepseek-v4-flash-vision-exp
+
+::: tip 模型与推理模式（v2.80.0及以后）
+`deepseek-chat` 和 `deepseek-reasoner` 已停用，之前选择了它们的设置会自动迁移到 `deepseek-flash`。从 `deepseek-reasoner` 迁移时会启用推理模式。
+
+当前的模型默认会思考。关闭推理模式会禁用思考，开启后可从 `high` / `max` 中选择推理级别。
+:::
 
 **获取API密钥**:
 可以从[DeepSeek平台](https://platform.deepseek.com/api_keys)获取API密钥。

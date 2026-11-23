@@ -7,7 +7,7 @@
 ```bash
 # 使用する音声合成エンジン
 # voicevox, koeiromap, google, stylebertvits2, aivis_speech, aivis_cloud_api,
-# gsvitts, elevenlabs, cartesia, openai, azure
+# gsvitts, elevenlabs, cartesia, waffle, openai, azure
 NEXT_PUBLIC_SELECT_VOICE=voicevox
 ```
 
@@ -28,6 +28,7 @@ AIキャラクターが使用する音声合成エンジンを選択します。
 - GSVI TTS：カスタマイズ可能な音声合成エンジン
 - ElevenLabs：多言語に対応した高品質音声合成サービス
 - Cartesia：高品質な音声合成サービス
+- Waffle (Aniwaffle)：日本語に特化した、感情豊かな音声合成サービス（v2.82.0以降）
 - OpenAI TTS：多言語に対応したOpenAIの音声合成サービス
 - Azure TTS：Microsoft Azureが提供する多言語音声合成サービス
 
@@ -306,6 +307,45 @@ Cartesia APIを使用するためのAPIキーを設定します。 APIキーは[
 
 ### モデルID
 使用する音声のモデルIDを設定します。モデルは[こちら](https://docs.cartesia.ai/api-reference/voices/list)から確認できます。
+
+## Waffle (Aniwaffle)（v2.82.0以降）
+
+```bash
+# APIキー
+ANIWAFFLE_API_KEY=""
+# ボイスID（空なら ANIWAFFLE_VOICE_ID、なければ内蔵ボイス「凪」）
+NEXT_PUBLIC_ANIWAFFLE_VOICE_ID=""
+# サーバー側のボイスID（設定画面のボイスIDが空のときに使用）
+ANIWAFFLE_VOICE_ID=""
+```
+
+[Waffle](https://aniwaffle.com)は、Aniwaffleが提供する日本語に特化した感情豊かな音声合成APIです。
+
+### APIキー
+
+Waffle APIを使用するためのAPIキーを設定します。APIキーは[Aniwaffle](https://aniwaffle.com)から取得できます。設定画面で入力しない場合は、サーバー側の `ANIWAFFLE_API_KEY` を使用します。
+
+### ボイスタイプ選択
+
+APIキーを入力して「話者リストを更新」を押すと、そのAPIキーで利用できるボイスの一覧をWaffleから取得し、ドロップダウンから選択できます。APIキーが入力済みの場合は、設定画面を開いたときにも一覧を取得します。
+
+### ボイスID
+
+ボイスIDは直接入力することもできます。空欄の場合は、サーバー側の環境変数 `ANIWAFFLE_VOICE_ID`、それも未設定なら内蔵ボイス「凪」（`builtin_voice_062`）を使用します。
+
+ほかのボイスを使う場合は、Aniwaffle の Studio でボイスを開き、「More actions › Copy ID」でIDをコピーしてください。詳しくは[Waffleのボイスに関するドキュメント](https://aniwaffle.com/docs/voices)を参照してください。
+
+### 感情表現と音タグ
+
+キャラクターの感情は、自動で声の演技に反映されます。`happy` / `angry` / `sad` / `surprised` はWaffleの感情タグとして送信され、`neutral` / `relaxed` はタグなしで読み上げます。
+
+会話文に含まれる次の音タグは、そのままWaffleに渡します。これ以外の `[...]` や `<...>` 形式のタグは、送信前に取り除きます。
+
+`[sighing]` `[gasping]` `[panting]` `[sniffing]` `[laughing]` `[groaning]` `[crying]` `[coughing]`
+
+::: tip
+サーバー側の `ANIWAFFLE_API_KEY` / `ANIWAFFLE_VOICE_ID` を使用するリクエストには、[サーバーサイド秘匿環境変数](/guide/ai/model-provider#サーバーサイド秘匿環境変数)のアクセス制御が適用されます。設定画面で自分のAPIキーを入力している場合は対象になりません。
+:::
 
 ## OpenAI TTS
 

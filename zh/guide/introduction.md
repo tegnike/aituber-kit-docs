@@ -32,6 +32,7 @@ AITuberKit是一个开源工具包，使任何人都能轻松构建与AI角色�
 - **3D模型**：VRM文件
 - **2D模型**：Live2D文件（Cubism 3及以上版本）
 - **PNGTuber**: 基于PNG图像的角色
+- **LivLiv**: .livliv文件（[LivLiv Player](https://github.com/livliv-dev/player)）。不附带角色
 
 ### 支持的LLM
 
@@ -63,6 +64,7 @@ AITuberKit是一个开源工具包，使任何人都能轻松构建与AI角色�
 - GSVI TTS
 - ElevenLabs
 - Cartesia
+- Waffle (Aniwaffle)
 - OpenAI
 - Azure OpenAI
 - Nijivoice

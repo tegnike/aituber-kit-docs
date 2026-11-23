@@ -10,17 +10,17 @@ AITuberKit supports the following AI services:
 
 ![AI Settings](/images/ai_settings_m4d8q.webp)
 
-- OpenAI - Provides high-performance models such as GPT-5.6, GPT-5.5, GPT-5.4, GPT-5.3, GPT-5.2, GPT-5.1, GPT-4.1
-- Anthropic - Provides Claude Opus 4.6, Claude Sonnet 4.6, etc.
-- Google Gemini - Provides Gemini 3.1, Gemini 3, Gemini 2.5 series, etc.
+- OpenAI - Provides high-performance models such as GPT-6.1, GPT-6, GPT-5.6, GPT-5.5, GPT-5.4
+- Anthropic - Provides Claude Fable 5, Claude Opus 5, Claude Sonnet 5, the Claude 4 series, etc.
+- Google Gemini - Provides Gemini 4, Gemini 3, Gemini 2.5 series, etc.
 - Azure OpenAI - OpenAI models on the Azure platform
 - xAI - Provides Grok models
 - Groq - Provides various models specialized for fast inference
 - Cohere - Provides Command-R series
 - Mistral AI - Provides Mistral Large, Open Mistral, etc.
-- Perplexity - Provides Sonar series
+- Perplexity - Provides Agent API presets (fast to xhigh)
 - Fireworks - Provides optimized implementations of Llama, Mixtral, etc.
-- DeepSeek - Provides DeepSeek Chat, DeepSeek Reasoner
+- DeepSeek - Provides the DeepSeek V4 series
 - OpenRouter - Provides a wide range of models
 - OrcaRouter - Provides a wide range of models (v2.79.0 and later)
 - API Route - Provides a wide range of models through an OpenAI-compatible API (v2.79.0 and later)
@@ -50,6 +50,12 @@ OPENAI_API_KEY=sk-...
 
 **Supported Models**:
 
+- gpt-6.1-sol
+- gpt-6.1-terra
+- gpt-6-astra
+- gpt-6-sol
+- gpt-6-luna
+- gpt-5.6
 - gpt-5.6-sol
 - gpt-5.6-terra
 - gpt-5.6-luna
@@ -123,14 +129,35 @@ ANTHROPIC_API_KEY=sk-ant-...
 
 **Supported Models**:
 
+- claude-fable-5-2
+- claude-fable-5-1
+- claude-fable-5
+- claude-opus-5-5
+- claude-opus-5
+- claude-sonnet-5-5
+- claude-sonnet-5
+- claude-haiku-5-5
+- claude-opus-4-8
+- claude-opus-4-7
 - claude-opus-4-6
 - claude-sonnet-4-6 (default)
 - claude-opus-4-5
+- claude-opus-4-5-20251101
 - claude-opus-4-1
+- claude-opus-4-1-20250805
 - claude-opus-4-0
+- claude-opus-4-20250514
 - claude-sonnet-4-5
+- claude-sonnet-4-5-20250929
 - claude-sonnet-4-0
+- claude-sonnet-4-20250514
 - claude-haiku-4-5
+- claude-haiku-4-5-20251001
+- claude-3-haiku-20240307
+
+::: tip Reasoning mode (v2.81.0 and later)
+Models from claude-sonnet-4-6 / claude-opus-4-6 onward adjust the amount of thinking with the reasoning level instead of the reasoning token budget. The claude-fable-5 series, claude-opus-5-5, and claude-sonnet-5-5 always think, so turning reasoning mode off does not disable thinking. claude-opus-5, claude-sonnet-5, and claude-haiku-5-5 think by default, and turning reasoning mode off disables thinking.
+:::
 
 **Getting an API Key**:
 API keys can be obtained from the [Anthropic Console](https://console.anthropic.com).
@@ -144,19 +171,50 @@ GOOGLE_API_KEY=...
 
 **Supported Models**:
 
+- gemini-4-hydrogen
+- gemini-4-argon
+- gemini-4-carbon
+- gemini-3.8-flash
+- gemini-3.7-flash
+- gemini-3.6-flash
 - gemini-3.5-flash
 - gemini-3.5-flash-lite
 - gemini-3.1-pro-preview
+- gemini-3.1-pro-preview-customtools
 - gemini-3.1-flash-image-preview
 - gemini-3.1-flash-lite-preview
+- gemini-3.1-flash-tts-preview
 - gemini-3-pro-preview
 - gemini-3-pro-image-preview
 - gemini-3-flash-preview
 - gemini-2.5-pro
 - gemini-2.5-flash (default)
+- gemini-2.5-flash-image
 - gemini-2.5-flash-lite
-- gemini-2.5-flash-lite-preview-06-17
+- gemini-2.5-flash-preview-tts
+- gemini-2.5-pro-preview-tts
+- gemini-2.5-flash-native-audio-latest
+- gemini-2.5-flash-native-audio-preview-09-2025
+- gemini-2.5-flash-native-audio-preview-12-2025
+- gemini-2.5-computer-use-preview-10-2025
 - gemini-2.0-flash
+- gemini-2.0-flash-001
+- gemini-2.0-flash-lite
+- gemini-2.0-flash-lite-001
+- gemini-pro-latest
+- gemini-flash-latest
+- gemini-flash-lite-latest
+- deep-research-pro-preview-12-2025
+- nano-banana-pro-preview
+- gemini-nano-banana-2.1
+- aqa
+- gemini-robotics-er-1.5-preview
+- gemma-3-1b-it
+- gemma-3-4b-it
+- gemma-3n-e4b-it
+- gemma-3n-e2b-it
+- gemma-3-12b-it
+- gemma-3-27b-it
 
 **Getting an API Key**:
 API keys can be obtained from [Google AI Studio](https://aistudio.google.com/app/apikey?hl=en).
@@ -175,7 +233,7 @@ NEXT_PUBLIC_DYNAMIC_RETRIEVAL_THRESHOLD=0.3
 ```
 
 ::: tip
-The Search Grounding feature is available with Google Gemini 3.5/3.1/3 series, Gemini 2.5 series, and Gemini 2.0 Flash models.
+The Search Grounding feature is available with the Google Gemini 4 series, Gemini 3 series (3 to 3.8), Gemini 2.5 series, and Gemini 2.0 Flash models.
 :::
 
 ## Azure OpenAI
@@ -199,22 +257,18 @@ XAI_API_KEY=...
 
 **Supported Models**:
 
+- grok-4.7
+- grok-4.6
 - grok-4.5
-- grok-4-1-fast-reasoning
-- grok-4-1-fast-non-reasoning
-- grok-4-fast-non-reasoning
-- grok-4-fast-reasoning
-- grok-4.20-0309-non-reasoning
+- grok-4.3
 - grok-4.20-0309-reasoning
+- grok-4.20-0309-non-reasoning (default)
 - grok-4.20-multi-agent-0309
-- grok-code-fast-1
-- grok-4 (default)
-- grok-4-0709
-- grok-4-latest
-- grok-3
-- grok-3-latest
-- grok-3-mini
-- grok-3-mini-latest
+- grok-build-0.1
+
+::: tip Model migration (v2.81.0 and later)
+grok-4, the grok-4-fast series, the grok-4-1-fast series, the grok-3 series, and grok-code-fast-1 were removed from the model list. Settings that had one of these selected switch to the default model automatically (unless the name was entered manually as a custom model).
+:::
 
 **Getting an API Key**:
 API keys can be obtained from the [xAI Dashboard](https://x.ai/api).
@@ -228,26 +282,18 @@ GROQ_API_KEY=...
 
 **Supported Models**:
 
-- gemma2-9b-it
 - llama-3.1-8b-instant
 - llama-3.3-70b-versatile (default)
-- meta-llama/llama-guard-4-12b
-- deepseek-r1-distill-llama-70b
-- meta-llama/llama-4-maverick-17b-128e-instruct
+- openai/gpt-oss-120b
+- openai/gpt-oss-20b
+- groq/compound
+- groq/compound-mini
 - meta-llama/llama-4-scout-17b-16e-instruct
 - meta-llama/llama-prompt-guard-2-22m
 - meta-llama/llama-prompt-guard-2-86m
-- moonshotai/kimi-k2-instruct-0905
+- openai/gpt-oss-safeguard-20b
 - qwen/qwen3-32b
-- llama-guard-3-8b
-- llama3-70b-8192
-- llama3-8b-8192
-- mixtral-8x7b-32768
-- qwen-qwq-32b
-- qwen-2.5-32b
-- deepseek-r1-distill-qwen-32b
-- openai/gpt-oss-20b
-- openai/gpt-oss-120b
+- qwen/qwen3.6-27b
 
 **Getting an API Key**:
 API keys can be obtained from the [Groq Dashboard](https://console.groq.com/keys).
@@ -263,6 +309,7 @@ COHERE_API_KEY=...
 
 - command-a-03-2025 (default)
 - command-a-reasoning-08-2025
+- command-a-vision-07-2025
 - command-r7b-12-2024
 - command-r-plus-04-2024
 - command-r-plus
@@ -286,22 +333,32 @@ MISTRALAI_API_KEY=...
 
 **Supported Models**:
 
-- pixtral-large-latest
-- mistral-large-latest (default)
-- mistral-medium-latest
-- mistral-medium-2508
-- mistral-medium-2505
-- mistral-small-latest
-- magistral-small-2507
-- magistral-medium-2507
-- magistral-small-2506
-- magistral-medium-2506
 - ministral-3b-latest
 - ministral-8b-latest
-- pixtral-12b-2409
-- open-mistral-7b
-- open-mixtral-8x7b
-- open-mixtral-8x22b
+- ministral-14b-latest
+- mistral-large-latest (default)
+- mistral-medium-latest
+- mistral-medium-3
+- mistral-large-2512
+- mistral-medium-2508
+- mistral-medium-2505
+- mistral-small-2506
+- pixtral-large-latest
+- mistral-medium-3.5
+- mistral-small-latest
+- mistral-small-2603
+- magistral-medium-latest
+- magistral-small-latest
+- magistral-medium-2509
+- magistral-small-2509
+- zai-glm-latest
+- zai-glm-5-3
+- zai-glm-5-3-flash
+- zai-glm-5
+
+::: tip Reasoning mode (v2.81.0 and later)
+mistral-small-latest / mistral-small-2603 accept the reasoning levels `none` / `high`, and the zai-glm series accepts `low` / `high` / `max`. The magistral series always reasons, so no reasoning level is sent.
+:::
 
 **Getting an API Key**:
 API keys can be obtained from the [Mistral AI Dashboard](https://console.mistral.ai/api-keys/).
@@ -315,11 +372,23 @@ PERPLEXITY_API_KEY=...
 
 **Supported Models**:
 
-- sonar-deep-research
-- sonar-reasoning-pro
-- sonar-reasoning
-- sonar-pro (default)
-- sonar
+- fast
+- low (default)
+- medium
+- high
+- xhigh
+- perplexity/sonar
+
+::: tip Migration to the Agent API (v2.81.0 and later)
+The Sonar API ended on September 27, 2026, so you now select an Agent API preset (`fast` / `low` / `medium` / `high` / `xhigh`) as the model. Settings that had a Sonar model selected are migrated automatically as follows.
+
+| Previous model | Migrated to |
+| --- | --- |
+| sonar | fast |
+| sonar-pro | low |
+| sonar-reasoning / sonar-reasoning-pro | medium |
+| sonar-deep-research | high |
+:::
 
 **Getting an API Key**:
 API keys can be obtained from the [Perplexity Dashboard](https://www.perplexity.ai/settings/api).
@@ -333,16 +402,15 @@ FIREWORKS_API_KEY=...
 
 **Supported Models**:
 
-- accounts/fireworks/models/firefunction-v1
-- accounts/fireworks/models/deepseek-r1
+- accounts/fireworks/models/deepseek-v4p1-flash (default)
 - accounts/fireworks/models/deepseek-v3
+- accounts/fireworks/models/llama-v3p3-70b-instruct
+- accounts/fireworks/models/llama-v3p2-3b-instruct
 - accounts/fireworks/models/llama-v3p1-405b-instruct
 - accounts/fireworks/models/llama-v3p1-8b-instruct
-- accounts/fireworks/models/llama-v3p2-3b-instruct
-- accounts/fireworks/models/llama-v3p3-70b-instruct
 - accounts/fireworks/models/mixtral-8x7b-instruct
-- accounts/fireworks/models/mixtral-8x7b-instruct-hf
 - accounts/fireworks/models/mixtral-8x22b-instruct
+- accounts/fireworks/models/mixtral-8x7b-instruct-hf
 - accounts/fireworks/models/qwen2p5-coder-32b-instruct
 - accounts/fireworks/models/qwen2p5-72b-instruct
 - accounts/fireworks/models/qwen-qwq-32b-preview
@@ -352,8 +420,12 @@ FIREWORKS_API_KEY=...
 - accounts/fireworks/models/yi-large
 - accounts/fireworks/models/kimi-k2-instruct
 - accounts/fireworks/models/kimi-k2-thinking
-- accounts/fireworks/models/kimi-k2p5
+- accounts/fireworks/models/kimi-k2p6
 - accounts/fireworks/models/minimax-m2
+
+::: tip Model migration (v2.81.0 and later)
+Settings that had `accounts/fireworks/models/kimi-k2p5` selected are migrated automatically to `accounts/fireworks/models/kimi-k2p6`.
+:::
 
 **Getting an API Key**:
 API keys can be obtained from the [Fireworks Dashboard](https://fireworks.ai/account/api-keys).
@@ -367,8 +439,16 @@ DEEPSEEK_API_KEY=...
 
 **Supported Models**:
 
-- deepseek-chat
-- deepseek-reasoner
+- deepseek-flash (default)
+- deepseek-v4-flash
+- deepseek-v4-pro
+- deepseek-v4-flash-vision-exp
+
+::: tip Models and reasoning mode (v2.80.0 and later)
+`deepseek-chat` and `deepseek-reasoner` were retired, so settings that had them selected are migrated automatically to `deepseek-flash`. When migrating from `deepseek-reasoner`, reasoning mode is turned on.
+
+The current models think by default. Turning reasoning mode off disables thinking, and turning it on lets you choose the reasoning level from `high` / `max`.
+:::
 
 **Getting an API Key**:
 API keys can be obtained from the [DeepSeek Platform](https://platform.deepseek.com/api_keys).

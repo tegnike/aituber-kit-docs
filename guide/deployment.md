@@ -89,10 +89,10 @@ CMD ["npx", "next", "start"]
 
 ### サブパスへの公開
 
-GitHub Pagesなど、ドメイン直下ではなくサブパスへ公開する場合は、ビルド前に `NEXT_PUBLIC_BASE_PATH` を設定してください。
+GitHub Pagesなど、ドメイン直下ではなくサブパスへ公開する場合は、ビルド前に `BASE_PATH` を設定してください。
 
 ```bash
-NEXT_PUBLIC_BASE_PATH="/aituber-kit"
+BASE_PATH="/aituber-kit"
 ```
 
 どのプラットフォームにデプロイする場合でも、以下の点に注意してください：

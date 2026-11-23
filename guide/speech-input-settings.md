@@ -45,6 +45,7 @@ NEXT_PUBLIC_WHISPER_TRANSCRIPTION_MODEL=gpt-transcribe
 
    - Alt（Macの場合はOption）キーを押している間、音声入力を受け付けます。
    - 話し終わったらキーを離すとリクエストが送信されます。
+   - v2.64.0以降では、使用するキーを「音声入力ショートカット」で変更できます（環境変数: `NEXT_PUBLIC_VOICE_INPUT_SHORTCUT`、例: `Alt`、`Control+Space`）。文字入力欄では、修飾キーなしの文字キーは反応しません。
 
 2. **マイクボタンを使用する方法**
    - 画面下部のマイクボタンをクリックして音声入力を開始します。

@@ -10,17 +10,17 @@ AITuberKitでは、様々なAIサービス（OpenAI、Anthropic、Google Gemini�
 
 AITuberKitは以下のAIサービスをサポートしています：
 
-- OpenAI - GPT-5.6、GPT-5.5、GPT-5.4、GPT-5.3、GPT-5.2、GPT-5.1、GPT-4.1などの高性能モデルを提供
-- Anthropic - Claude Opus 4.6、Claude Sonnet 4.6などを提供
-- Google Gemini - Gemini 3.1、Gemini 3、Gemini 2.5シリーズなどを提供
+- OpenAI - GPT-6.1、GPT-6、GPT-5.6、GPT-5.5、GPT-5.4などの高性能モデルを提供
+- Anthropic - Claude Fable 5、Claude Opus 5、Claude Sonnet 5、Claude 4シリーズなどを提供
+- Google Gemini - Gemini 4、Gemini 3、Gemini 2.5シリーズなどを提供
 - Azure OpenAI - Azureプラットフォーム上のOpenAIモデル
 - xAI - Grokモデルを提供
 - Groq - 高速推論に特化した様々なモデルを提供
 - Cohere - Command-Rシリーズを提供
 - Mistral AI - Mistral Large、Open Mistralなどを提供
-- Perplexity - Sonarシリーズを提供
+- Perplexity - Agent APIのプリセット（fast〜xhigh）を提供
 - Fireworks - Llama、Mixtralなどの最適化実装を提供
-- DeepSeek - DeepSeek Chat、DeepSeek Reasonerを提供
+- DeepSeek - DeepSeek V4シリーズを提供
 - OpenRouter - 幅広いモデルを提供
 - OrcaRouter - 幅広いモデルを提供（v2.79.0以降）
 - API Route - OpenAI互換APIで幅広いモデルを提供（v2.79.0以降）
@@ -50,6 +50,12 @@ OPENAI_API_KEY=sk-...
 
 **対応モデル**:
 
+- gpt-6.1-sol
+- gpt-6.1-terra
+- gpt-6-astra
+- gpt-6-sol
+- gpt-6-luna
+- gpt-5.6
 - gpt-5.6-sol
 - gpt-5.6-terra
 - gpt-5.6-luna
@@ -123,14 +129,35 @@ ANTHROPIC_API_KEY=sk-ant-...
 
 **対応モデル**:
 
+- claude-fable-5-2
+- claude-fable-5-1
+- claude-fable-5
+- claude-opus-5-5
+- claude-opus-5
+- claude-sonnet-5-5
+- claude-sonnet-5
+- claude-haiku-5-5
+- claude-opus-4-8
+- claude-opus-4-7
 - claude-opus-4-6
 - claude-sonnet-4-6（デフォルト）
 - claude-opus-4-5
+- claude-opus-4-5-20251101
 - claude-opus-4-1
+- claude-opus-4-1-20250805
 - claude-opus-4-0
+- claude-opus-4-20250514
 - claude-sonnet-4-5
+- claude-sonnet-4-5-20250929
 - claude-sonnet-4-0
+- claude-sonnet-4-20250514
 - claude-haiku-4-5
+- claude-haiku-4-5-20251001
+- claude-3-haiku-20240307
+
+::: tip 推論モード（v2.81.0以降）
+claude-sonnet-4-6 / claude-opus-4-6 以降のモデルは、推論トークンバジェットではなく推論レベルで思考量を調整します。claude-fable-5系、claude-opus-5-5、claude-sonnet-5-5 は常に思考するため、推論モードをオフにしても思考は無効になりません。claude-opus-5、claude-sonnet-5、claude-haiku-5-5 は既定で思考しますが、推論モードをオフにすると思考を無効にします。
+:::
 
 **APIキーの取得**:
 APIキーは[Anthropicコンソール](https://console.anthropic.com)から取得できます。
@@ -144,19 +171,50 @@ GOOGLE_API_KEY=...
 
 **対応モデル**:
 
+- gemini-4-hydrogen
+- gemini-4-argon
+- gemini-4-carbon
+- gemini-3.8-flash
+- gemini-3.7-flash
+- gemini-3.6-flash
 - gemini-3.5-flash
 - gemini-3.5-flash-lite
 - gemini-3.1-pro-preview
+- gemini-3.1-pro-preview-customtools
 - gemini-3.1-flash-image-preview
 - gemini-3.1-flash-lite-preview
+- gemini-3.1-flash-tts-preview
 - gemini-3-pro-preview
 - gemini-3-pro-image-preview
 - gemini-3-flash-preview
 - gemini-2.5-pro
 - gemini-2.5-flash（デフォルト）
+- gemini-2.5-flash-image
 - gemini-2.5-flash-lite
-- gemini-2.5-flash-lite-preview-06-17
+- gemini-2.5-flash-preview-tts
+- gemini-2.5-pro-preview-tts
+- gemini-2.5-flash-native-audio-latest
+- gemini-2.5-flash-native-audio-preview-09-2025
+- gemini-2.5-flash-native-audio-preview-12-2025
+- gemini-2.5-computer-use-preview-10-2025
 - gemini-2.0-flash
+- gemini-2.0-flash-001
+- gemini-2.0-flash-lite
+- gemini-2.0-flash-lite-001
+- gemini-pro-latest
+- gemini-flash-latest
+- gemini-flash-lite-latest
+- deep-research-pro-preview-12-2025
+- nano-banana-pro-preview
+- gemini-nano-banana-2.1
+- aqa
+- gemini-robotics-er-1.5-preview
+- gemma-3-1b-it
+- gemma-3-4b-it
+- gemma-3n-e4b-it
+- gemma-3n-e2b-it
+- gemma-3-12b-it
+- gemma-3-27b-it
 
 **APIキーの取得**:
 APIキーは[Google AI Studio](https://aistudio.google.com/app/apikey?hl=ja)から取得できます。
@@ -175,7 +233,7 @@ NEXT_PUBLIC_DYNAMIC_RETRIEVAL_THRESHOLD=0.3
 ```
 
 ::: tip
-サーチグラウンディング機能は、Google Gemini 3.5/3.1/3シリーズ、Gemini 2.5シリーズ、Gemini 2.0 Flashで利用可能です。
+サーチグラウンディング機能は、Google Gemini 4シリーズ、Gemini 3シリーズ（3〜3.8）、Gemini 2.5シリーズ、Gemini 2.0 Flashで利用可能です。
 :::
 
 ## Azure OpenAI
@@ -199,22 +257,18 @@ XAI_API_KEY=...
 
 **対応モデル**:
 
+- grok-4.7
+- grok-4.6
 - grok-4.5
-- grok-4-1-fast-reasoning
-- grok-4-1-fast-non-reasoning
-- grok-4-fast-non-reasoning
-- grok-4-fast-reasoning
-- grok-4.20-0309-non-reasoning
+- grok-4.3
 - grok-4.20-0309-reasoning
+- grok-4.20-0309-non-reasoning（デフォルト）
 - grok-4.20-multi-agent-0309
-- grok-code-fast-1
-- grok-4（デフォルト）
-- grok-4-0709
-- grok-4-latest
-- grok-3
-- grok-3-latest
-- grok-3-mini
-- grok-3-mini-latest
+- grok-build-0.1
+
+::: tip モデルの移行（v2.81.0以降）
+grok-4、grok-4-fast系、grok-4-1-fast系、grok-3系、grok-code-fast-1 はモデル一覧から外れました。これらを選択していた設定は、デフォルトモデルへ自動で切り替わります（カスタムモデルとして手入力した場合を除く）。
+:::
 
 **APIキーの取得**:
 APIキーは[xAIダッシュボード](https://x.ai/api)から取得できます。
@@ -228,26 +282,18 @@ GROQ_API_KEY=...
 
 **対応モデル**:
 
-- gemma2-9b-it
 - llama-3.1-8b-instant
 - llama-3.3-70b-versatile（デフォルト）
-- meta-llama/llama-guard-4-12b
-- deepseek-r1-distill-llama-70b
-- meta-llama/llama-4-maverick-17b-128e-instruct
+- openai/gpt-oss-120b
+- openai/gpt-oss-20b
+- groq/compound
+- groq/compound-mini
 - meta-llama/llama-4-scout-17b-16e-instruct
 - meta-llama/llama-prompt-guard-2-22m
 - meta-llama/llama-prompt-guard-2-86m
-- moonshotai/kimi-k2-instruct-0905
+- openai/gpt-oss-safeguard-20b
 - qwen/qwen3-32b
-- llama-guard-3-8b
-- llama3-70b-8192
-- llama3-8b-8192
-- mixtral-8x7b-32768
-- qwen-qwq-32b
-- qwen-2.5-32b
-- deepseek-r1-distill-qwen-32b
-- openai/gpt-oss-20b
-- openai/gpt-oss-120b
+- qwen/qwen3.6-27b
 
 **APIキーの取得**:
 APIキーは[Groqダッシュボード](https://console.groq.com/keys)から取得できます。
@@ -263,6 +309,7 @@ COHERE_API_KEY=...
 
 - command-a-03-2025（デフォルト）
 - command-a-reasoning-08-2025
+- command-a-vision-07-2025
 - command-r7b-12-2024
 - command-r-plus-04-2024
 - command-r-plus
@@ -286,22 +333,32 @@ MISTRALAI_API_KEY=...
 
 **対応モデル**:
 
-- pixtral-large-latest
-- mistral-large-latest（デフォルト）
-- mistral-medium-latest
-- mistral-medium-2508
-- mistral-medium-2505
-- mistral-small-latest
-- magistral-small-2507
-- magistral-medium-2507
-- magistral-small-2506
-- magistral-medium-2506
 - ministral-3b-latest
 - ministral-8b-latest
-- pixtral-12b-2409
-- open-mistral-7b
-- open-mixtral-8x7b
-- open-mixtral-8x22b
+- ministral-14b-latest
+- mistral-large-latest（デフォルト）
+- mistral-medium-latest
+- mistral-medium-3
+- mistral-large-2512
+- mistral-medium-2508
+- mistral-medium-2505
+- mistral-small-2506
+- pixtral-large-latest
+- mistral-medium-3.5
+- mistral-small-latest
+- mistral-small-2603
+- magistral-medium-latest
+- magistral-small-latest
+- magistral-medium-2509
+- magistral-small-2509
+- zai-glm-latest
+- zai-glm-5-3
+- zai-glm-5-3-flash
+- zai-glm-5
+
+::: tip 推論モード（v2.81.0以降）
+mistral-small-latest / mistral-small-2603 は `none` / `high`、zai-glm系は `low` / `high` / `max` の推論レベルを選択できます。magistral系は常に推論するため、推論レベルは送信しません。
+:::
 
 **APIキーの取得**:
 APIキーは[Mistral AIダッシュボード](https://console.mistral.ai/api-keys/)から取得できます。
@@ -315,11 +372,23 @@ PERPLEXITY_API_KEY=...
 
 **対応モデル**:
 
-- sonar-deep-research
-- sonar-reasoning-pro
-- sonar-reasoning
-- sonar-pro（デフォルト）
-- sonar
+- fast
+- low（デフォルト）
+- medium
+- high
+- xhigh
+- perplexity/sonar
+
+::: tip Agent APIへの移行（v2.81.0以降）
+Sonar APIは2026年9月27日に終了したため、Agent APIのプリセット（`fast` / `low` / `medium` / `high` / `xhigh`）をモデルとして選択します。以前のSonarモデルを選択していた設定は、次のとおり自動で移行されます。
+
+| 以前のモデル | 移行先 |
+| --- | --- |
+| sonar | fast |
+| sonar-pro | low |
+| sonar-reasoning / sonar-reasoning-pro | medium |
+| sonar-deep-research | high |
+:::
 
 **APIキーの取得**:
 APIキーは[Perplexityダッシュボード](https://www.perplexity.ai/settings/api)から取得できます。
@@ -333,16 +402,15 @@ FIREWORKS_API_KEY=...
 
 **対応モデル**:
 
-- accounts/fireworks/models/firefunction-v1
-- accounts/fireworks/models/deepseek-r1
+- accounts/fireworks/models/deepseek-v4p1-flash（デフォルト）
 - accounts/fireworks/models/deepseek-v3
+- accounts/fireworks/models/llama-v3p3-70b-instruct
+- accounts/fireworks/models/llama-v3p2-3b-instruct
 - accounts/fireworks/models/llama-v3p1-405b-instruct
 - accounts/fireworks/models/llama-v3p1-8b-instruct
-- accounts/fireworks/models/llama-v3p2-3b-instruct
-- accounts/fireworks/models/llama-v3p3-70b-instruct
 - accounts/fireworks/models/mixtral-8x7b-instruct
-- accounts/fireworks/models/mixtral-8x7b-instruct-hf
 - accounts/fireworks/models/mixtral-8x22b-instruct
+- accounts/fireworks/models/mixtral-8x7b-instruct-hf
 - accounts/fireworks/models/qwen2p5-coder-32b-instruct
 - accounts/fireworks/models/qwen2p5-72b-instruct
 - accounts/fireworks/models/qwen-qwq-32b-preview
@@ -352,8 +420,12 @@ FIREWORKS_API_KEY=...
 - accounts/fireworks/models/yi-large
 - accounts/fireworks/models/kimi-k2-instruct
 - accounts/fireworks/models/kimi-k2-thinking
-- accounts/fireworks/models/kimi-k2p5
+- accounts/fireworks/models/kimi-k2p6
 - accounts/fireworks/models/minimax-m2
+
+::: tip モデルの移行（v2.81.0以降）
+`accounts/fireworks/models/kimi-k2p5` を選択していた設定は、`accounts/fireworks/models/kimi-k2p6` へ自動で移行されます。
+:::
 
 **APIキーの取得**:
 APIキーは[Fireworksダッシュボード](https://fireworks.ai/account/api-keys)から取得できます。
@@ -367,8 +439,16 @@ DEEPSEEK_API_KEY=...
 
 **対応モデル**:
 
-- deepseek-chat
-- deepseek-reasoner
+- deepseek-flash（デフォルト）
+- deepseek-v4-flash
+- deepseek-v4-pro
+- deepseek-v4-flash-vision-exp
+
+::: tip モデルと推論モード（v2.80.0以降）
+`deepseek-chat` と `deepseek-reasoner` は廃止されたため、これらを選択していた設定は `deepseek-flash` へ自動で移行されます。`deepseek-reasoner` から移行した場合は、推論モードが有効になります。
+
+現行モデルは既定で思考します。推論モードをオフにすると思考を無効にし、オンにすると推論レベルを `high` / `max` から選択できます。
+:::
 
 **APIキーの取得**:
 APIキーは[DeepSeekプラットフォーム](https://platform.deepseek.com/api_keys)から取得できます。

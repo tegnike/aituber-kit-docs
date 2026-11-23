@@ -85,7 +85,7 @@ Hot reload is enabled with Docker Compose. Changes to the source code are reflec
 
 1. Enter the API key for the LLM selected in the settings screen
 2. Optionally edit the character's setting prompt
-3. Upload a VRM file, Live2D file, or PNGTuber images for the character, and a background file
+3. Upload a VRM file, Live2D file, PNGTuber images, or a .livliv file for the character, and a background file
 4. Select a voice synthesis engine and adjust voice settings
 5. Start a conversation with the character from the input form
 

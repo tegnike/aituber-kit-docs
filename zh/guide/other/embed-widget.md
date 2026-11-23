@@ -93,10 +93,11 @@ NEXT_PUBLIC_AITUBERKIT_EMBEDS='{"default":{"characterName":"Nike-chan","modelTyp
 | `characterName` | 角色名称 |
 | `userDisplayName` | 用户显示名 |
 | `systemPrompt` | 系统提示 |
-| `modelType` | `vrm`、`live2d` 或 `pngtuber` |
+| `modelType` | `vrm`、`live2d`、`pngtuber` 或 `livliv`（v2.82.0及以后） |
 | `selectedVrmPath` | VRM模型路径 |
 | `selectedLive2DPath` | Live2D模型路径 |
 | `selectedPNGTuberPath` | PNGTuber模型路径 |
+| `selectedLivlivPath` | LivLiv模型路径（v2.82.0及以后） |
 | `showAssistantText` | 助手文本显示设置 |
 | `showCharacterName` | 角色名称显示设置 |
 | `showPresetQuestions` | 预设问题显示设置 |

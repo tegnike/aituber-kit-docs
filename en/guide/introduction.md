@@ -32,6 +32,7 @@ AITuberKit is an open-source toolkit that allows anyone to easily build web appl
 - **3D Models**: VRM files
 - **2D Models**: Live2D files (Cubism 3 and later)
 - **PNGTuber**: PNG image-based character
+- **LivLiv**: .livliv files ([LivLiv Player](https://github.com/livliv-dev/player)). No characters are bundled
 
 ### Supported LLMs
 
@@ -63,6 +64,7 @@ AITuberKit is an open-source toolkit that allows anyone to easily build web appl
 - GSVI TTS
 - ElevenLabs
 - Cartesia
+- Waffle (Aniwaffle)
 - OpenAI
 - Azure OpenAI
 - Nijivoice

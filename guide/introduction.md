@@ -32,6 +32,7 @@ AITuberKitは、誰でも簡単にAIキャラクターとチャットできるWe
 - **3Dモデル**: VRMファイル
 - **2Dモデル**: Live2Dファイル（Cubism 3以降）
 - **PNGTuber**: PNG画像ベースのキャラクター
+- **LivLiv**: .livlivファイル（[LivLiv Player](https://github.com/livliv-dev/player)）。キャラクターは同梱されません
 
 ### 対応LLM
 
@@ -63,6 +64,7 @@ AITuberKitは、誰でも簡単にAIキャラクターとチャットできるWe
 - GSVI TTS
 - ElevenLabs
 - Cartesia
+- Waffle (Aniwaffle)
 - OpenAI
 - Azure OpenAI
 

@@ -46,7 +46,7 @@ Ending the conversation and reconnecting preserves history. To start a completel
 
 ## Audio and Other Features
 
-Received audio is played directly and connected to lip sync for VRM, Live2D, and PNGTuber. User and character subtitles are added separately to the conversation log. If the browser blocks audio playback, press the playback button that appears.
+Received audio is played directly and connected to lip sync for VRM, Live2D, PNGTuber, and LivLiv. User and character subtitles are added separately to the conversation log. If the browser blocks audio playback, press the playback button that appears.
 
 Regular TTS and speech recognition settings are not used. This mode operates differently from combinations of Realtime API, Audio mode, external integration, slides, YouTube, automatic speech, and regular chat processing that uses memory. Enabling a conflicting input or automatic speech mode turns GPT-Live OFF. Long-term memory (RAG) is not added to this mode's history.
 

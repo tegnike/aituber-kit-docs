@@ -45,6 +45,7 @@ NEXT_PUBLIC_WHISPER_TRANSCRIPTION_MODEL=gpt-transcribe
 
    - 按住 Alt 键（Mac 上为 Option 键）期间接收语音输入。
    - 说完后松开按键即可发送请求。
+   - 从v2.64.0起，可以通过“语音输入快捷键”设置更改所使用的按键（环境变量: `NEXT_PUBLIC_VOICE_INPUT_SHORTCUT`，例如 `Alt`、`Control+Space`）。在文本输入栏中，不带修饰键的字符键不会响应。
 
 2. **使用麦克风按钮**
    - 点击屏幕底部的麦克风按钮开始语音输入。

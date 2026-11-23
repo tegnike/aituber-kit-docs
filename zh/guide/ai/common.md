@@ -94,6 +94,9 @@ NEXT_PUBLIC_SHOW_THINKING_TEXT=false
 - **medium**: 标准推理
 - **high**: 深度推理（高精度但较慢）
 - **xhigh**: 更深度推理（仅限支持的模型）
+- **max**: 最大程度的推理（仅限支持的模型，v2.81.0及以后）
+
+开启推理模式时，如果所选模型不接受已保存的推理级别，则会替换为该模型支持的值（`medium`，没有则为 `high` 等）后发送。
 
 Ollama 的推理模型和自定义模型可选择 `none` / `low` / `medium` / `high`。
 

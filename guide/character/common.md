@@ -2,7 +2,7 @@
 
 ## 概要
 
-キャラクター設定画面では、AIキャラクターの名前、使用するモデル（VRM、Live2D、またはPNGTuber）、キャラクタープロンプトを設定することができます。
+キャラクター設定画面では、AIキャラクターの名前、使用するモデル（VRM、Live2D、PNGTuber、またはLivLiv）、キャラクタープロンプトを設定することができます。
 
 **環境変数**:
 
@@ -10,7 +10,7 @@
 # キャラクター名
 NEXT_PUBLIC_CHARACTER_NAME=ニケちゃん
 
-# 使用するモデルタイプ（vrm, live2d, pngtuber）
+# 使用するモデルタイプ（vrm, live2d, pngtuber, livliv）
 NEXT_PUBLIC_MODEL_TYPE=vrm
 
 # ユーザー表示名
@@ -40,11 +40,12 @@ NEXT_PUBLIC_CHARACTER_PRESET5="あなたはニケという名前のAIアシス�
 
 ## キャラクターモデルの選択
 
-キャラクターのモデルタイプを「VRM」「Live2D」「PNGTuber」から選択できます。それぞれのモデルタイプによって、設定項目が変わります。
+キャラクターのモデルタイプを「VRM」「Live2D」「PNGTuber」「LivLiv」（v2.82.0以降）から選択できます。それぞれのモデルタイプによって、設定項目が変わります。
 
 - [VRMの設定](./vrm.md)
 - [Live2Dの設定](./live2d.md)
 - [PNGTuberの設定](./pngtuber.md)
+- [LivLivの設定](./livliv.md)
 
 ## キャラクターの位置
 
