@@ -36,6 +36,10 @@ To use a VRM model, follow these steps:
 2. Place the VRM file in the `public/vrm` directory
 3. Select the VRM model in the application
 
+::: tip
+If you do not have a `.vrm` file yet, you can grab a free CC0/MIT test avatar from [Shapeweld Free VRM Models](https://shapeweld.com/free-vrm-models) or convert an existing rigged FBX, GLB, `.blend` or MMD (`.pmx`) model without Unity at [Shapeweld FBX to VRM](https://shapeweld.com/tools/fbx-to-vrm).
+:::
+
 ## Loading Models
 
 ### Selecting from Options

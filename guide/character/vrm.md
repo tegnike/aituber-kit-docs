@@ -36,6 +36,10 @@ VRMモデルを使用するには、以下の手順に従ってください：
 2. VRMファイルを `public/vrm` ディレクトリに配置します
 3. アプリケーション上でVRMモデルを選択します
 
+::: tip
+まだ `.vrm` ファイルをお持ちでない場合は、[Shapeweld 無料VRMモデル](https://shapeweld.com/ja/free-vrm-models)からCC0/MITのテスト用アバターを入手したり、[Shapeweld FBX→VRM変換](https://shapeweld.com/ja/tools/fbx-to-vrm)でリグ付きのFBX・GLB・`.blend`・MMD（`.pmx`）をUnityなしでVRMに変換したりできます。
+:::
+
 ## モデルの読み込み
 
 ### 選択肢からのモデル選択
