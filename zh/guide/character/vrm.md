@@ -188,4 +188,8 @@ NEXT_PUBLIC_THINKING_POSE_ID=think
 
 `nikechan_v2.vrm`（不带外套）和 `nikechan_v2_outerwear.vrm`（带外套）是为分发和加载而压缩至25MB以下的模型。标准版可在[官方资源仓库](https://github.com/tegnike/nikechan-assets/tree/main/vrms)中查看。
 
+在 v2.83.0 中，带外套和不带外套的模型都已更新至 V281，文件名保持不变。此次更新调整了头发、眼睛、手腕以及外套的衣领和袖子，并修复了角色移动时头发和外套持续向后飘的问题。
+
+VRM 模型新增了 10 种对话表情、5 种符号眼等，移除了原有的俏皮吐舌表情。通过外部工具使用符号眼时，请每次只启用一种，并将强度设为 0 或 1。角色模型和说话人可分别选择。
+
 这些模型适用的使用条款与AITuberKit本体不同。使用前请查阅[VRM使用说明](https://github.com/tegnike/nikechan-assets/blob/main/vrms/README.md)、[二次创作指南](https://github.com/tegnike/nikechan-assets/blob/main/guidelines/derivative_creation_guideline.md)和[AI生成指南](https://github.com/tegnike/nikechan-assets/blob/main/guidelines/ai_generation_guideline.md)。`AvatarSample_*.vrm` 是另外的示例模型。

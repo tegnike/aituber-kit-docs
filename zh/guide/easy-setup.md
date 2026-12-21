@@ -45,7 +45,9 @@
 
 选择角色发声时使用的语音合成引擎，并设置发声所需的最低限度项目。
 
-支持的引擎包括 VOICEVOX、Koeiromap、Google Text-to-Speech、Style-Bert-VITS2、AivisSpeech、Aivis Cloud API、GSVI TTS、ElevenLabs、Cartesia、Waffle、OpenAI TTS 和 Azure TTS。
+想试听日语语音又不想搭建服务器，可以使用 [Chibi TTS](/zh/guide/voice-settings#chibi-tts)。选好语音模型和说话人后，即可在浏览器中朗读日语文本。
+
+支持的引擎包括 VOICEVOX、Chibi TTS、Koeiromap、Google Text-to-Speech、Style-Bert-VITS2、AivisSpeech、Aivis Cloud API、GSVI TTS、ElevenLabs、Cartesia、Waffle、OpenAI TTS 和 Azure TTS。
 
 根据所选引擎，简易设置会显示服务器 URL、API 密钥、说话人、模型 ID、模型 UUID、Style ID 或 Style 名称、Voice ID、TTS 模型等项目。例如，VOICEVOX 会显示服务器 URL 和说话人，Aivis Cloud API 会显示 API 密钥、模型 UUID 和 Style 设置。
 

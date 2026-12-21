@@ -188,4 +188,8 @@ VRMキャラクターにポーズを適用する機能です。キャラクタ�
 
 `nikechan_v2.vrm`（上着なし）と `nikechan_v2_outerwear.vrm`（上着あり）は、配信・読み込み向けに25MB未満へ軽量化したモデルです。通常版は[公式アセットリポジトリ](https://github.com/tegnike/nikechan-assets/tree/main/vrms)から確認できます。
 
+v2.83.0では、上着なし・上着ありの両方をV281に更新しました。ファイル名は同じです。髪や瞳、手首、上着の襟と袖を調整し、移動時に髪や上着が後方へ流れ続ける問題を修正しました。
+
+VRMには会話用の表情10種と記号目5種などが加わり、従来のテヘペロは削除されました。外部ツールなどで記号目を使う場合は、一度に1種類だけを有効にし、強さを0か1に設定してください。キャラクターモデルと話者は別々に選べます。
+
 AITuberKit本体とは別の利用条件が適用されます。利用前に[VRMの利用案内](https://github.com/tegnike/nikechan-assets/blob/main/vrms/README.md)、[二次創作ガイドライン](https://github.com/tegnike/nikechan-assets/blob/main/guidelines/derivative_creation_guideline.md)、[AI生成ガイドライン](https://github.com/tegnike/nikechan-assets/blob/main/guidelines/ai_generation_guideline.md)を確認してください。`AvatarSample_*.vrm` は別のサンプルモデルです。

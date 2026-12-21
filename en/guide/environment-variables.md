@@ -421,13 +421,20 @@ NEXT_PUBLIC_EXTERNAL_LINKAGE_URL="ws://localhost:8000/ws"
 
 ## Voice Synthesis Settings
 
-For details, see [Voice Synthesis Settings](/guide/voice-settings).
+For details, see [Voice Synthesis Settings](/en/guide/voice-settings).
 
 ```bash
 # Voice synthesis engine to use
-# voicevox, koeiromap, google, stylebertvits2, aivis_speech, aivis_cloud_api,
-# gsvitts, elevenlabs, cartesia, waffle, openai, azure
-NEXT_PUBLIC_SELECT_VOICE=voicevox
+# chibi-tts,
+# voicevox, koeiromap, google, stylebertvits2, aivis_speech, aivis_cloud_api, gsvitts,
+# elevenlabs, openai, azure, cartesia, waffle
+NEXT_PUBLIC_SELECT_VOICE="voicevox"
+
+# chibi-tts (Japanese speech synthesis in the browser)
+# Model: int4, int8
+NEXT_PUBLIC_CHIBI_TTS_MODEL="int4"
+# Speaker: mio, yamato
+NEXT_PUBLIC_CHIBI_TTS_VOICE="mio"
 
 # VOICEVOX
 # Server URL

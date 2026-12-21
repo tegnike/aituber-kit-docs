@@ -6,9 +6,10 @@
 
 ```bash
 # 使用する音声合成エンジン
-# voicevox, koeiromap, google, stylebertvits2, aivis_speech, aivis_cloud_api,
-# gsvitts, elevenlabs, cartesia, waffle, openai, azure
-NEXT_PUBLIC_SELECT_VOICE=voicevox
+# chibi-tts,
+# voicevox, koeiromap, google, stylebertvits2, aivis_speech, aivis_cloud_api, gsvitts,
+# elevenlabs, openai, azure, cartesia, waffle
+NEXT_PUBLIC_SELECT_VOICE="voicevox"
 ```
 
 ::: warning 注意
@@ -20,6 +21,7 @@ NEXT_PUBLIC_SELECT_VOICE=voicevox
 AIキャラクターが使用する音声合成エンジンを選択します。以下のエンジンがサポートされています：
 
 - VOICEVOX：日本語に特化した高品質な音声合成エンジン
+- [Chibi TTS](#chibi-tts)：ブラウザ内で動く日本語専用エンジン（v2.83.0以降）
 - Koeiromap：日本語向けの感情表現が豊かな音声合成エンジン
 - Google Text-to-Speech：多言語に対応したGoogle Cloud Text-to-Speechサービス
 - Style-Bert-VITS2：スタイル制御可能な高品質音声合成エンジン（日・英・中対応）
@@ -43,6 +45,32 @@ AIキャラクターが使用する音声合成エンジンを選択します。
 3. ボイステストに再生したいテキストを入力します。
 4. 「再生する」ボタンをクリックします。
 5. 音声が再生されます。
+
+## Chibi TTS（v2.83.0以降） {#chibi-tts}
+
+Chibi TTSはブラウザ内で日本語の文章を読み上げます。音声合成用のAPIキーやサーバーは不要です。会話に使うAIサービスは別途設定してください。
+
+1. HTTPSまたは `localhost` でAITuberKitを開き、[基本設定](/guide/basic-settings)で言語を日本語にします。
+2. 「かんたん設定」の「声」または「合成音声設定」で「chibi-ttsを使用する」を選びます。
+3. 音声モデルを `int4`（デフォルト）か `int8`、話者を `mio`（デフォルト）か `yamato` から選びます。
+4. 「合成音声設定」の「ボイステスト」に日本語の文章を入力し、「再生する」を押します。
+
+![Chibi TTSで音声モデルと話者を選ぶ画面](/images/voice_chibi_f7m2k.webp)
+
+初回はHugging Faceから読み辞書とモデルをダウンロードするため、再生までに時間がかかります。日本語以外の言語に切り替えると、音声合成エンジンはGoogle Text-to-Speechに変わります。日本語に戻したときは、Chibi TTSを選び直してください。
+
+VRMでは、発話中の音声の強弱に合わせて口が開閉します。笑顔のときも、言葉の切れ目で口が閉じやすくなります。
+
+### 環境変数で初期値を指定する
+
+```bash
+NEXT_PUBLIC_SELECT_VOICE="chibi-tts"
+# chibi-tts（ブラウザ内で日本語を合成 / Japanese TTS in the browser）
+# 音声モデル / Model: int4, int8
+NEXT_PUBLIC_CHIBI_TTS_MODEL="int4"
+# 話者 / Voice: mio, yamato
+NEXT_PUBLIC_CHIBI_TTS_VOICE="mio"
+```
 
 ## VOICEVOX
 

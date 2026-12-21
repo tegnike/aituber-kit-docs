@@ -56,6 +56,7 @@ AITuberKit是一个开源工具包，使任何人都能轻松构建与AI角色�
 ## 支持的语音合成引擎
 
 - VOICEVOX
+- [Chibi TTS](/zh/guide/voice-settings#chibi-tts)（在浏览器中合成语音，仅支持日语）
 - Koeiromap
 - Google Text-to-Speech
 - Style-Bert-VITS2

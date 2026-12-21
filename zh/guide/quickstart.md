@@ -86,7 +86,7 @@ Docker Compose启用了热重载功能。源代码的更改会实时反映。
 1. 在设置界面输入所选LLM的API密钥
 2. 可选择编辑角色的设定提示
 3. 上传角色的VRM文件、Live2D文件、PNGTuber图片或.livliv文件，以及背景文件
-4. 选择语音合成引擎并调整声音设置
+4. 选择语音合成引擎并调整声音设置。使用日语时，可以试用 [Chibi TTS](/zh/guide/voice-settings#chibi-tts)，无需语音合成服务的 API 密钥
 5. 通过输入表单开始与角色对话
 
 ### AITuber直播

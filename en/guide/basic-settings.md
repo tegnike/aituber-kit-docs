@@ -36,7 +36,7 @@ AITuberKit supports multiple languages, and you can choose from the following:
 - Vietnamese
 
 ::: warning Note
-If you select a language other than Japanese and have a Japanese-only voice service (VOICEVOX, KOEIROMAP, AivisSpeech, Aivis Cloud API) selected, it will automatically switch to Google Text-to-Speech.
+If you use a Japanese-only voice service (VOICEVOX, Chibi TTS, KOEIROMAP, AivisSpeech, or Aivis Cloud API) and switch to another language, AITuberKit automatically switches to Google Text-to-Speech.
 :::
 
 ## Site URL

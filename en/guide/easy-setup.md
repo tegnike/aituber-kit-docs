@@ -45,7 +45,9 @@ Configure reasoning, multimodal behavior, external linkage, max tokens, past mes
 
 Choose the voice synthesis engine used by the character and configure the minimum fields required for speech.
 
-Supported engines are VOICEVOX, Koeiromap, Google Text-to-Speech, Style-Bert-VITS2, AivisSpeech, Aivis Cloud API, GSVI TTS, ElevenLabs, Cartesia, Waffle, OpenAI TTS, and Azure TTS.
+To try Japanese speech without setting up a server, select [Chibi TTS](/en/guide/voice-settings#chibi-tts). Choose a model and a speaker to synthesize speech in your browser.
+
+Supported engines are VOICEVOX, Chibi TTS, Koeiromap, Google Text-to-Speech, Style-Bert-VITS2, AivisSpeech, Aivis Cloud API, GSVI TTS, ElevenLabs, Cartesia, Waffle, OpenAI TTS, and Azure TTS.
 
 Depending on the selected engine, Easy Setup shows fields such as server URL, API key, speaker, model ID, model UUID, style ID or style name, Voice ID, and TTS model. For example, VOICEVOX shows the server URL and speaker, while Aivis Cloud API shows the API key, model UUID, and style settings.
 

@@ -6,9 +6,10 @@
 
 ```bash
 # 使用的语音合成引擎
-# voicevox, koeiromap, google, stylebertvits2, aivis_speech, aivis_cloud_api,
-# gsvitts, elevenlabs, cartesia, waffle, openai, azure
-NEXT_PUBLIC_SELECT_VOICE=voicevox
+# chibi-tts,
+# voicevox, koeiromap, google, stylebertvits2, aivis_speech, aivis_cloud_api, gsvitts,
+# elevenlabs, openai, azure, cartesia, waffle
+NEXT_PUBLIC_SELECT_VOICE="voicevox"
 ```
 
 ::: warning 注意
@@ -20,6 +21,7 @@ NEXT_PUBLIC_SELECT_VOICE=voicevox
 选择您的AI角色将使用的语音合成引擎。支持以下引擎：
 
 - VOICEVOX：专为日语设计的高质量语音合成引擎
+- [Chibi TTS](#chibi-tts)：在浏览器中运行的日语专用语音合成引擎（v2.83.0及以后）
 - Koeiromap：情感表达丰富的日语语音合成引擎
 - Google Text-to-Speech：支持多种语言的Google Cloud Text-to-Speech服务
 - Style-Bert-VITS2：可控制风格的高质量语音合成引擎（支持日语、英语和中文）
@@ -41,6 +43,32 @@ NEXT_PUBLIC_SELECT_VOICE=voicevox
 2. 在语音测试中输入您想要播放的文本。
 3. 点击"播放"按钮。
 4. 语音将会播放。
+
+## Chibi TTS（v2.83.0及以后） {#chibi-tts}
+
+Chibi TTS 可直接在浏览器中朗读日语文本，无需申请语音合成服务的 API 密钥或搭建语音合成服务器。用于对话的 AI 服务仍需单独配置。
+
+1. 通过 HTTPS 或 `localhost` 打开 AITuberKit，在[基本设置](/zh/guide/basic-settings)中将语言设为日语。
+2. 在「简易设置」的「语音」部分或「语音合成设置」中选择「使用 chibi-tts」。
+3. 选择语音模型 `int4`（默认）或 `int8`，再选择说话人 `mio`（默认）或 `yamato`。
+4. 在「语音合成设置」的「语音测试」中输入日语文本，点击「播放」。
+
+![选择 Chibi TTS 语音模型和说话人的界面](/images/voice_chibi_f7m2k.webp)
+
+首次使用时，浏览器需要从 Hugging Face 下载读音词典和模型，因此要稍等片刻才能听到声音。切换到日语以外的语言时，语音合成引擎会自动切换为 Google Text-to-Speech。切回日语后，请重新选择 Chibi TTS。
+
+VRM 角色会随说话时的音量变化张嘴和闭嘴。即使角色面带微笑，也能在停顿时更自然地合上嘴。
+
+### 通过环境变量设置初始值
+
+```bash
+NEXT_PUBLIC_SELECT_VOICE="chibi-tts"
+# chibi-tts（在浏览器中合成日语语音）
+# 语音模型：int4、int8
+NEXT_PUBLIC_CHIBI_TTS_MODEL="int4"
+# 说话人：mio、yamato
+NEXT_PUBLIC_CHIBI_TTS_VOICE="mio"
+```
 
 ## VOICEVOX
 

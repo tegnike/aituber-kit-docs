@@ -56,6 +56,7 @@ AITuberKitは、誰でも簡単にAIキャラクターとチャットできるWe
 ## 対応音声合成エンジン
 
 - VOICEVOX
+- [Chibi TTS](/guide/voice-settings#chibi-tts)（ブラウザ内で合成、日本語専用）
 - Koeiromap
 - Google Text-to-Speech
 - Style-Bert-VITS2

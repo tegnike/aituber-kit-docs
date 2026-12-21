@@ -56,6 +56,7 @@ AITuberKit is an open-source toolkit that allows anyone to easily build web appl
 ## Supported Voice Synthesis Engines
 
 - VOICEVOX
+- [Chibi TTS](/en/guide/voice-settings#chibi-tts) (runs in the browser, Japanese only)
 - Koeiromap
 - Google Text-to-Speech
 - Style-Bert-VITS2

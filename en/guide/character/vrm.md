@@ -188,4 +188,8 @@ Be sure to check the license of the VRM model you use. There may be restrictions
 
 `nikechan_v2.vrm` (without outerwear) and `nikechan_v2_outerwear.vrm` (with outerwear) are models optimized to under 25 MB for delivery and loading. The regular versions are available in the [official asset repository](https://github.com/tegnike/nikechan-assets/tree/main/vrms).
 
+AITuberKit v2.83.0 updates both models to V281 without changing their filenames. The update adjusts the hair, eyes, wrists, jacket collar, and sleeves. It also fixes an issue that caused the hair and jacket to keep streaming backward after the character moved.
+
+The new expressions include 10 for conversation and five that display symbols in the eyes. The previous tongue-out expression (tehepero) has been removed. If you use an external tool to control the eye symbols, enable only one at a time and set its weight to either 0 or 1. You can choose the character model and speaker independently.
+
 These models have usage terms separate from AITuberKit itself. Before using them, review the [VRM usage information](https://github.com/tegnike/nikechan-assets/blob/main/vrms/README.md), [derivative creation guidelines](https://github.com/tegnike/nikechan-assets/blob/main/guidelines/derivative_creation_guideline.md), and [AI generation guidelines](https://github.com/tegnike/nikechan-assets/blob/main/guidelines/ai_generation_guideline.md). `AvatarSample_*.vrm` files are separate sample models.

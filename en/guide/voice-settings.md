@@ -6,9 +6,10 @@ Voice synthesis settings allow you to configure settings related to AI character
 
 ```bash
 # Voice synthesis engine to use
-# voicevox, koeiromap, google, stylebertvits2, aivis_speech, aivis_cloud_api,
-# gsvitts, elevenlabs, cartesia, waffle, openai, azure
-NEXT_PUBLIC_SELECT_VOICE=voicevox
+# chibi-tts,
+# voicevox, koeiromap, google, stylebertvits2, aivis_speech, aivis_cloud_api, gsvitts,
+# elevenlabs, openai, azure, cartesia, waffle
+NEXT_PUBLIC_SELECT_VOICE="voicevox"
 ```
 
 ::: warning Note
@@ -20,6 +21,7 @@ Voice synthesis settings are not used when Realtime API mode or Audio mode is en
 Select the voice synthesis engine that your AI character will use. The following engines are supported:
 
 - VOICEVOX: High-quality voice synthesis engine specialized for Japanese
+- [Chibi TTS](#chibi-tts): Japanese-only speech synthesis in your browser (v2.83.0 and later)
 - Koeiromap: Voice synthesis engine for Japanese with rich emotional expression
 - Google Text-to-Speech: Google Cloud Text-to-Speech service supporting multiple languages
 - Style-Bert-VITS2: High-quality voice synthesis engine with style control (supports Japanese, English, and Chinese)
@@ -42,6 +44,32 @@ Voice test allows you to play the voice of the selected voice synthesis engine.
 2. Enter the text you want to play in the voice test.
 3. Click the "Play" button.
 4. The voice will play.
+
+## Chibi TTS (v2.83.0 and later) {#chibi-tts}
+
+Chibi TTS reads Japanese text aloud in your browser without a speech synthesis API key or server. Configure the AI service for your conversations separately.
+
+1. Open AITuberKit over HTTPS or on `localhost` and set the language to Japanese in [Basic Settings](/en/guide/basic-settings).
+2. Select `chibi-tts` under **Voice** in **Easy Setup** or in **Voice Synthesis Settings**.
+3. Choose a model, `int4` (default) or `int8`, and a speaker, `mio` (default) or `yamato`.
+4. In **Voice Synthesis Settings**, enter a Japanese sentence under **Voice Test** and click **Play**.
+
+![Model and speaker selection in Chibi TTS](/images/voice_chibi_f7m2k.webp)
+
+The first playback can take longer because the browser downloads the pronunciation dictionary and model from Hugging Face. If you switch to a language other than Japanese, AITuberKit switches to Google Text-to-Speech. Select Chibi TTS again when you switch back to Japanese.
+
+On VRM characters, the mouth opens and closes with the volume of the voice. This helps the mouth close during pauses, even when the character is smiling.
+
+### Setting Defaults with Environment Variables
+
+```bash
+NEXT_PUBLIC_SELECT_VOICE="chibi-tts"
+# chibi-tts (Japanese speech synthesis in the browser)
+# Model: int4, int8
+NEXT_PUBLIC_CHIBI_TTS_MODEL="int4"
+# Speaker: mio, yamato
+NEXT_PUBLIC_CHIBI_TTS_VOICE="mio"
+```
 
 ## VOICEVOX
 
