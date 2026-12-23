@@ -227,8 +227,8 @@ NEXT_PUBLIC_MAX_TOKENS=4096
 # Enable reasoning mode (true/false)
 NEXT_PUBLIC_REASONING_MODE=false
 
-# Reasoning level (none/minimal/low/medium/high/xhigh; supported values vary by provider/model)
-NEXT_PUBLIC_REASONING_EFFORT="none"
+# Reasoning level (none/minimal/low/medium/high/xhigh/max, depending on the provider and model)
+NEXT_PUBLIC_REASONING_EFFORT=none
 
 # Reasoning token budget
 NEXT_PUBLIC_REASONING_TOKEN_BUDGET=8192

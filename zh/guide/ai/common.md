@@ -74,8 +74,8 @@ API密钥可能会产生使用费用。使用前请检查各服务的价格结�
 # 启用推理模式（true/false）
 NEXT_PUBLIC_REASONING_MODE=false
 
-# 推理级别（none/minimal/low/medium/high/xhigh，支持的值因提供商/模型而异）
-NEXT_PUBLIC_REASONING_EFFORT="none"
+# 推理级别（none/minimal/low/medium/high/xhigh/max，支持的值因提供商/模型而异）
+NEXT_PUBLIC_REASONING_EFFORT=none
 
 # 推理令牌预算（用于Anthropic, Cohere, Google）
 NEXT_PUBLIC_REASONING_TOKEN_BUDGET=8192
@@ -87,6 +87,8 @@ NEXT_PUBLIC_SHOW_THINKING_TEXT=false
 ### 推理级别
 
 OpenAI 的默认模型是 `gpt-6-luna`。使用该模型时，如果关闭推理模式，AITuberKit 会明确将推理级别设为 `none` 并发送给 OpenAI。要使用推理功能，请开启推理模式，再选择 `low` 等推理级别。
+
+在 YouTube 模式下判断是否继续对话、选择评论或生成话题时，以及从 PDF 生成幻灯片讲稿时，Luna 的推理级别固定为 `none`。更改对话的推理级别不会影响这些操作。
 
 可选择的推理级别因模型而异。例如，Groq 的 `openai/gpt-oss-20b` 和 `openai/gpt-oss-120b` 不支持 `none`。使用这两个模型时，如果环境变量或已保存的设置将推理级别指定为 `none`，AITuberKit 会在启动时自动将其调整为 `medium`。
 

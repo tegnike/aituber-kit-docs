@@ -74,8 +74,8 @@ Some AI models support Reasoning Mode, which enables the AI to generate response
 # Enable reasoning mode (true/false)
 NEXT_PUBLIC_REASONING_MODE=false
 
-# Reasoning level (none/minimal/low/medium/high/xhigh; supported values vary by provider/model)
-NEXT_PUBLIC_REASONING_EFFORT="none"
+# Reasoning level (none/minimal/low/medium/high/xhigh/max, depending on the provider and model)
+NEXT_PUBLIC_REASONING_EFFORT=none
 
 # Reasoning token budget (for Anthropic, Cohere, Google)
 NEXT_PUBLIC_REASONING_TOKEN_BUDGET=8192
@@ -87,6 +87,8 @@ NEXT_PUBLIC_SHOW_THINKING_TEXT=false
 ### Reasoning Level
 
 The default OpenAI model is `gpt-6-luna`. When Reasoning Mode is off, AITuberKit explicitly sends `none` to this model. To enable reasoning, turn on Reasoning Mode and select a level such as `low`.
+
+In YouTube mode, Luna uses `none` when deciding whether to continue a conversation, selecting comments, and generating topics. Luna also uses `none` when generating slide scripts from PDFs. Changing the reasoning level for chat does not affect these tasks.
 
 The available reasoning levels vary depending on the model. For example, Groq’s `openai/gpt-oss-20b` and `openai/gpt-oss-120b` do not support `none`. If your environment variable or saved settings specify `none`, AITuberKit switches to `medium` at startup for these two models.
 

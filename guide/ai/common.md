@@ -76,8 +76,8 @@ AITuberKitでは、AIとの会話に関する以下の設定が可能です：
 # 推論モードの有効化（true/false）
 NEXT_PUBLIC_REASONING_MODE=false
 
-# 推論レベル（none/minimal/low/medium/high/xhigh、対応値はプロバイダー・モデルにより異なる）
-NEXT_PUBLIC_REASONING_EFFORT="none"
+# 推論レベル（none/minimal/low/medium/high/xhigh/max、対応値はプロバイダー・モデルにより異なる）
+NEXT_PUBLIC_REASONING_EFFORT=none
 
 # 推論トークンバジェット（Anthropic, Cohere, Google用）
 NEXT_PUBLIC_REASONING_TOKEN_BUDGET=8192
@@ -89,6 +89,8 @@ NEXT_PUBLIC_SHOW_THINKING_TEXT=false
 ### 推論レベル
 
 OpenAIの標準モデルは `gpt-6-luna` です。推論モードがオフのときは、AITuberKitが `none` を明示的に送信します。推論を使うには、推論モードをオンにして `low` などのレベルを選んでください。
+
+YouTubeの会話継続判定・コメント選択・話題生成と、PDFからスライド台本を作成する処理では、Lunaの推論レベルは `none` です。会話用の推論レベルを変更しても、これらの処理には反映されません。
 
 モデルによって選択可能な推論レベルが異なります。たとえば、Groqの `openai/gpt-oss-20b` と `openai/gpt-oss-120b` は `none` に対応していません。環境変数や保存した設定が `none` の場合、この2つのモデルでは起動時に `medium` に切り替わります。
 
