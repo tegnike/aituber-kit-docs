@@ -90,7 +90,7 @@ NEXT_PUBLIC_SHOW_THINKING_TEXT=false
 
 OpenAIの標準モデルは `gpt-6-luna` です。推論モードがオフのときは、AITuberKitが `none` を明示的に送信します。推論を使うには、推論モードをオンにして `low` などのレベルを選んでください。
 
-モデルによって選択可能な推論レベルが異なります。
+モデルによって選択可能な推論レベルが異なります。たとえば、Groqの `openai/gpt-oss-20b` と `openai/gpt-oss-120b` は `none` に対応していません。環境変数や保存した設定が `none` の場合、この2つのモデルでは起動時に `medium` に切り替わります。
 
 - **none**: 推論を明示的に無効化
 - **minimal**: 最小限の推論（対応モデルのみ）

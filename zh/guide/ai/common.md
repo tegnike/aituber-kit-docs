@@ -88,7 +88,7 @@ NEXT_PUBLIC_SHOW_THINKING_TEXT=false
 
 OpenAI 的默认模型是 `gpt-6-luna`。使用该模型时，如果关闭推理模式，AITuberKit 会明确将推理级别设为 `none` 并发送给 OpenAI。要使用推理功能，请开启推理模式，再选择 `low` 等推理级别。
 
-可选择的推理级别因模型而异。
+可选择的推理级别因模型而异。例如，Groq 的 `openai/gpt-oss-20b` 和 `openai/gpt-oss-120b` 不支持 `none`。使用这两个模型时，如果环境变量或已保存的设置将推理级别指定为 `none`，AITuberKit 会在启动时自动将其调整为 `medium`。
 
 - **none**: 明确禁用推理
 - **minimal**: 最小推理（仅限支持的模型）

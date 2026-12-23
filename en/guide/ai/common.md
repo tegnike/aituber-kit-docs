@@ -88,7 +88,7 @@ NEXT_PUBLIC_SHOW_THINKING_TEXT=false
 
 The default OpenAI model is `gpt-6-luna`. When Reasoning Mode is off, AITuberKit explicitly sends `none` to this model. To enable reasoning, turn on Reasoning Mode and select a level such as `low`.
 
-The available reasoning levels vary depending on the model.
+The available reasoning levels vary depending on the model. For example, Groq’s `openai/gpt-oss-20b` and `openai/gpt-oss-120b` do not support `none`. If your environment variable or saved settings specify `none`, AITuberKit switches to `medium` at startup for these two models.
 
 - **none**: Explicitly disable reasoning
 - **minimal**: Minimal reasoning (supported models only)

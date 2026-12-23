@@ -69,6 +69,8 @@ Use chibi-asr to transcribe short phrases in Japanese directly in your browser. 
 
 ![Voice Input Settings with chibi-asr selected](/images/speech_chibi_k4p8s.webp)
 
+While the browser is waiting for microphone permission, you can cancel by clicking the microphone button again or releasing Alt (Option on Mac). Even if you grant access afterward, AITuberKit won’t start recording or send a message.
+
 **Each recording is limited to 15 seconds.** At that point, AITuberKit automatically stops recording, transcribes the audio, and sends the text. This mode does not support partial transcripts, automatic submission after silence, or continuous microphone input.
 
 The audio stays on your device. To have your browser read replies aloud too, set the language to Japanese and choose [Chibi TTS](/en/guide/voice-settings#chibi-tts). If you use a cloud AI service, sending the transcript requires an internet connection and may incur usage fees.
