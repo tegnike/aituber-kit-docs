@@ -14,7 +14,7 @@ AITuberKitでは、複数のAIサービスと連携して、キャラクター�
 NEXT_PUBLIC_SELECT_AI_SERVICE=openai
 
 # 選択するAIモデル名
-NEXT_PUBLIC_SELECT_AI_MODEL=gpt-4o-2024-11-20
+NEXT_PUBLIC_SELECT_AI_MODEL="gpt-6-luna"
 
 # カスタムモデルを利用の有無
 NEXT_PUBLIC_CUSTOM_MODEL="false"
@@ -77,7 +77,7 @@ AITuberKitでは、AIとの会話に関する以下の設定が可能です：
 NEXT_PUBLIC_REASONING_MODE=false
 
 # 推論レベル（none/minimal/low/medium/high/xhigh、対応値はプロバイダー・モデルにより異なる）
-NEXT_PUBLIC_REASONING_EFFORT=medium
+NEXT_PUBLIC_REASONING_EFFORT="none"
 
 # 推論トークンバジェット（Anthropic, Cohere, Google用）
 NEXT_PUBLIC_REASONING_TOKEN_BUDGET=8192
@@ -87,6 +87,8 @@ NEXT_PUBLIC_SHOW_THINKING_TEXT=false
 ```
 
 ### 推論レベル
+
+OpenAIの標準モデルは `gpt-6-luna` です。推論モードがオフのときは、AITuberKitが `none` を明示的に送信します。推論を使うには、推論モードをオンにして `low` などのレベルを選んでください。
 
 モデルによって選択可能な推論レベルが異なります。
 

@@ -210,7 +210,7 @@ NEXT_PUBLIC_SURPRISED_MOTION_GROUP=Neutral
 NEXT_PUBLIC_SELECT_AI_SERVICE=openai
 
 # 所选AI模型名称
-NEXT_PUBLIC_SELECT_AI_MODEL=gpt-4o-2024-11-20
+NEXT_PUBLIC_SELECT_AI_MODEL="gpt-6-luna"
 
 # 是否使用自定义模型
 NEXT_PUBLIC_CUSTOM_MODEL="false"
@@ -228,7 +228,7 @@ NEXT_PUBLIC_MAX_TOKENS=4096
 NEXT_PUBLIC_REASONING_MODE=false
 
 # 推理级别（none/minimal/low/medium/high/xhigh，支持的值因提供商/模型而异）
-NEXT_PUBLIC_REASONING_EFFORT=medium
+NEXT_PUBLIC_REASONING_EFFORT="none"
 
 # 推理令牌预算
 NEXT_PUBLIC_REASONING_TOKEN_BUDGET=8192
@@ -573,7 +573,7 @@ NEXT_PUBLIC_OPENAI_TTS_SPEED=1.0
 ## 语音输入设置
 
 ```bash
-# 语音识别模式（browser, whisper, live-transcription）
+# 语音识别模式（browser, chibi-asr, whisper, live-transcription）
 NEXT_PUBLIC_SPEECH_RECOGNITION_MODE=browser
 
 # 语音识别超时（秒）

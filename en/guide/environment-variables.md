@@ -210,7 +210,7 @@ For details, see [AI Settings](/guide/ai/common).
 NEXT_PUBLIC_SELECT_AI_SERVICE=openai
 
 # Selected AI model name
-NEXT_PUBLIC_SELECT_AI_MODEL=gpt-4o-2024-11-20
+NEXT_PUBLIC_SELECT_AI_MODEL="gpt-6-luna"
 
 # Whether to use custom model
 NEXT_PUBLIC_CUSTOM_MODEL="false"
@@ -228,7 +228,7 @@ NEXT_PUBLIC_MAX_TOKENS=4096
 NEXT_PUBLIC_REASONING_MODE=false
 
 # Reasoning level (none/minimal/low/medium/high/xhigh; supported values vary by provider/model)
-NEXT_PUBLIC_REASONING_EFFORT=medium
+NEXT_PUBLIC_REASONING_EFFORT="none"
 
 # Reasoning token budget
 NEXT_PUBLIC_REASONING_TOKEN_BUDGET=8192
@@ -572,7 +572,7 @@ NEXT_PUBLIC_OPENAI_TTS_SPEED=1.0
 ## Voice Input Settings
 
 ```bash
-# Speech recognition mode (browser, whisper, live-transcription)
+# Speech recognition mode (browser, chibi-asr, whisper, live-transcription)
 NEXT_PUBLIC_SPEECH_RECOGNITION_MODE=browser
 
 # Speech recognition timeout (seconds)

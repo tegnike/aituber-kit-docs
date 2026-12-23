@@ -14,7 +14,7 @@ AITuberKit与多个AI服务合作，实现角色的对话能力。本页介绍AI
 NEXT_PUBLIC_SELECT_AI_SERVICE=openai
 
 # 选择的AI模型名称
-NEXT_PUBLIC_SELECT_AI_MODEL=gpt-4o-2024-11-20
+NEXT_PUBLIC_SELECT_AI_MODEL="gpt-6-luna"
 
 # 是否使用自定义模型
 NEXT_PUBLIC_CUSTOM_MODEL="false"
@@ -75,7 +75,7 @@ API密钥可能会产生使用费用。使用前请检查各服务的价格结�
 NEXT_PUBLIC_REASONING_MODE=false
 
 # 推理级别（none/minimal/low/medium/high/xhigh，支持的值因提供商/模型而异）
-NEXT_PUBLIC_REASONING_EFFORT=medium
+NEXT_PUBLIC_REASONING_EFFORT="none"
 
 # 推理令牌预算（用于Anthropic, Cohere, Google）
 NEXT_PUBLIC_REASONING_TOKEN_BUDGET=8192
@@ -85,6 +85,8 @@ NEXT_PUBLIC_SHOW_THINKING_TEXT=false
 ```
 
 ### 推理级别
+
+OpenAI 的默认模型是 `gpt-6-luna`。使用该模型时，如果关闭推理模式，AITuberKit 会明确将推理级别设为 `none` 并发送给 OpenAI。要使用推理功能，请开启推理模式，再选择 `low` 等推理级别。
 
 可选择的推理级别因模型而异。
 

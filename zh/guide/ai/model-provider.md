@@ -43,6 +43,8 @@ AITuberKit支持以下AI服务：
 
 ## OpenAI
 
+从 v2.84.0 起，默认对话模型为 `gpt-6-luna`，[推理级别](/zh/guide/ai/common#推理级别)默认为 `none`。如果您之前在模型列表中选择了 GPT-4o、GPT-4.1 等 GPT-4 系列模型，AITuberKit 会在启动时自动切换到这组默认设置。自定义模型、Azure 部署名称以及语音识别和语音合成专用模型不受影响。
+
 ```bash
 # OpenAI API密钥
 OPENAI_API_KEY=sk-...
@@ -54,7 +56,7 @@ OPENAI_API_KEY=sk-...
 - gpt-6.1-terra
 - gpt-6-astra
 - gpt-6-sol
-- gpt-6-luna
+- gpt-6-luna（默认）
 - gpt-5.6
 - gpt-5.6-sol
 - gpt-5.6-terra
@@ -65,7 +67,7 @@ OPENAI_API_KEY=sk-...
 - gpt-5.4-pro-2026-03-05
 - gpt-5.4
 - gpt-5.4-2026-03-05
-- gpt-5.4-mini（默认）
+- gpt-5.4-mini
 - gpt-5.4-mini-2026-03-17
 - gpt-5.4-nano
 - gpt-5.4-nano-2026-03-17
@@ -93,18 +95,6 @@ OPENAI_API_KEY=sk-...
 - gpt-5-nano-2025-08-07
 - gpt-5-codex
 - gpt-5-chat-latest
-- gpt-4.1
-- gpt-4.1-2025-04-14
-- gpt-4.1-mini
-- gpt-4.1-mini-2025-04-14
-- gpt-4.1-nano
-- gpt-4.1-nano-2025-04-14
-- gpt-4o
-- gpt-4o-2024-05-13
-- gpt-4o-2024-08-06
-- gpt-4o-2024-11-20
-- gpt-4o-mini
-- gpt-4o-mini-2024-07-18
 - gpt-3.5-turbo
 - gpt-3.5-turbo-0125
 - gpt-3.5-turbo-1106

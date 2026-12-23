@@ -210,7 +210,7 @@ NEXT_PUBLIC_SURPRISED_MOTION_GROUP=Neutral
 NEXT_PUBLIC_SELECT_AI_SERVICE=openai
 
 # 選択するAIモデル名
-NEXT_PUBLIC_SELECT_AI_MODEL=gpt-4o-2024-11-20
+NEXT_PUBLIC_SELECT_AI_MODEL="gpt-6-luna"
 
 # カスタムモデルを利用の有無
 NEXT_PUBLIC_CUSTOM_MODEL="false"
@@ -228,7 +228,7 @@ NEXT_PUBLIC_MAX_TOKENS=4096
 NEXT_PUBLIC_REASONING_MODE=false
 
 # 推論レベル（none/minimal/low/medium/high/xhigh、対応値はプロバイダー・モデルにより異なる）
-NEXT_PUBLIC_REASONING_EFFORT=medium
+NEXT_PUBLIC_REASONING_EFFORT="none"
 
 # 推論トークンバジェット
 NEXT_PUBLIC_REASONING_TOKEN_BUDGET=8192
@@ -573,7 +573,7 @@ NEXT_PUBLIC_OPENAI_TTS_SPEED=1.0
 ## 音声入力設定
 
 ```bash
-# 音声認識モード（browser, whisper, live-transcription）
+# 音声認識モード（browser, chibi-asr, whisper, live-transcription）
 NEXT_PUBLIC_SPEECH_RECOGNITION_MODE=browser
 
 # 音声認識タイムアウト（秒）

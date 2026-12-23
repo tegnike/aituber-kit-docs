@@ -2,11 +2,12 @@
 
 ## Overview
 
-Voice input settings let you configure how microphone audio is converted to text and how the start and end of an utterance are detected. You can choose from the following three modes:
+Voice input settings let you configure how microphone audio is converted to text and how the start and end of an utterance are detected. Choose from four modes.
 
 1. **Browser standard**: Uses the browser's Web Speech API to transcribe while you speak.
-2. **OpenAI transcription after recording**: Sends the audio to the OpenAI transcription API after recording ends.
-3. **OpenAI transcription while speaking**: Connects to `gpt-live-transcribe` over WebRTC and displays partial transcription results while you speak.
+2. **chibi-asr** transcribes Japanese in your browser when you stop recording.
+3. **OpenAI transcription after recording**: Sends the audio to the OpenAI transcription API after recording ends.
+4. **OpenAI transcription while speaking**: Connects to `gpt-live-transcribe` over WebRTC and displays partial transcription results while you speak.
 
 ::: info About OpenAI transcription while speaking
 This mode only converts voice input to text. AI response generation and text-to-speech (TTS) continue to use the processes selected in the AI and voice settings. It is separate from Realtime API mode, which uses the OpenAI Realtime API to handle everything from voice input through spoken responses.
@@ -15,7 +16,7 @@ This mode only converts voice input to text. AI response generation and text-to-
 **Environment Variables**:
 
 ```bash
-# Speech recognition mode (browser, whisper, live-transcription)
+# Speech recognition mode (browser, chibi-asr, whisper, live-transcription)
 NEXT_PUBLIC_SPEECH_RECOGNITION_MODE=browser
 
 # Speech recognition timeout (seconds)
@@ -50,13 +51,33 @@ The following microphone input methods are available:
 2. **Using the microphone button**
    - Click the microphone button at the bottom of the screen to start voice input.
    - Click the button again when you finish speaking to send the request.
-   - Set the silence detection timeout to a value greater than 0 seconds to send automatically after the configured period of silence.
+   - In Browser standard and OpenAI transcription while speaking, set the silence detection timeout above zero to send automatically after a pause of that length.
 
 ## Speech Recognition Modes
 
 ### Browser Standard
 
 Uses the browser's built-in Web Speech API. Recognition results are displayed while you speak, and no OpenAI API key is required. Accuracy, supported languages, and availability vary by browser and operating system.
+
+### chibi-asr (v2.84.0 and later) {#chibi-asr}
+
+Use chibi-asr to transcribe short phrases in Japanese directly in your browser. You don’t need an API key for transcription. Open AITuberKit over HTTPS or on localhost and allow microphone access when prompted.
+
+1. In **Voice Input Settings**, select **chibi-asr** under **Voice recognition mode**.
+2. Click the microphone button to start recording and click it again to stop. You can also hold down Alt (Option on Mac) while speaking and release it to stop recording.
+3. When recording stops, AITuberKit transcribes your speech and sends the text to your selected AI service. The first transcription takes longer because your browser downloads a model of about 30 MB from Hugging Face.
+
+![Voice Input Settings with chibi-asr selected](/images/speech_chibi_k4p8s.webp)
+
+**Each recording is limited to 15 seconds.** At that point, AITuberKit automatically stops recording, transcribes the audio, and sends the text. This mode does not support partial transcripts, automatic submission after silence, or continuous microphone input.
+
+The audio stays on your device. To have your browser read replies aloud too, set the language to Japanese and choose [Chibi TTS](/en/guide/voice-settings#chibi-tts). If you use a cloud AI service, sending the transcript requires an internet connection and may incur usage fees.
+
+To use chibi-asr by default, set the following environment variable.
+
+```bash
+NEXT_PUBLIC_SPEECH_RECOGNITION_MODE=chibi-asr
+```
 
 ### OpenAI Transcription After Recording
 
