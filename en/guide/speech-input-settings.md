@@ -65,7 +65,7 @@ Use chibi-asr to transcribe short phrases in Japanese directly in your browser. 
 
 1. In **Voice Input Settings**, select **chibi-asr** under **Voice recognition mode**.
 2. Click the microphone button to start recording and click it again to stop. You can also hold down Alt (Option on Mac) while speaking and release it to stop recording.
-3. When recording stops, AITuberKit transcribes your speech and sends the text to your selected AI service. The first transcription takes longer because your browser downloads a model of about 30 MB from Hugging Face.
+3. When recording stops, AITuberKit transcribes your speech and sends the text to your selected AI service. The first transcription takes longer because your browser downloads a model of about 30 MB from Hugging Face. Wait for the download to finish without recording again. AITuberKit displays an error if it detects no progress for 10 minutes while loading the model or if transcription takes 2 minutes or longer after the model loads.
 
 ![Voice Input Settings with chibi-asr selected](/images/speech_chibi_k4p8s.webp)
 

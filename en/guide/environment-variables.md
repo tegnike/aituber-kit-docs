@@ -218,7 +218,7 @@ NEXT_PUBLIC_CUSTOM_MODEL="false"
 # Number of past messages to retain
 NEXT_PUBLIC_MAX_PAST_MESSAGES=10
 
-# Temperature parameter to adjust conversation randomness (0.0-2.0)
+# Temperature controls response randomness (0.0–2.0). This setting does not apply to OpenAI GPT-6 models.
 NEXT_PUBLIC_TEMPERATURE=0.7
 
 # Maximum number of tokens

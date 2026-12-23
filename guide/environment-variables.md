@@ -218,7 +218,7 @@ NEXT_PUBLIC_CUSTOM_MODEL="false"
 # 過去のメッセージ保持数
 NEXT_PUBLIC_MAX_PAST_MESSAGES=10
 
-# 会話のランダム性を調整する温度パラメータ（0.0～2.0）
+# 会話のランダム性を調整する温度パラメータ（0.0～2.0、OpenAIのGPT-6系には適用されません）
 NEXT_PUBLIC_TEMPERATURE=0.7
 
 # 最大トークン数

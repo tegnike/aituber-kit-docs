@@ -218,7 +218,7 @@ NEXT_PUBLIC_CUSTOM_MODEL="false"
 # 保留的过去消息数量
 NEXT_PUBLIC_MAX_PAST_MESSAGES=10
 
-# 调整对话随机性的温度参数（0.0-2.0）
+# 调整对话随机性的温度参数（0.0-2.0，不适用于 OpenAI 的 GPT-6 系列模型）
 NEXT_PUBLIC_TEMPERATURE=0.7
 
 # 最大令牌数

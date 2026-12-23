@@ -22,7 +22,7 @@ NEXT_PUBLIC_CUSTOM_MODEL="false"
 # Number of past messages to retain
 NEXT_PUBLIC_MAX_PAST_MESSAGES=10
 
-# Temperature parameter to adjust conversation randomness (0.0-2.0)
+# Temperature controls response randomness (0.0–2.0). This setting does not apply to OpenAI GPT-6 models.
 NEXT_PUBLIC_TEMPERATURE=0.7
 
 # Maximum number of tokens
@@ -63,7 +63,7 @@ API keys may incur usage fees. Please check the pricing structure of each servic
 In AITuberKit, the following settings are available for conversations with AI:
 
 - **Number of Past Messages to Retain**: Sets the number of messages to retain as conversation history. More messages provide better context understanding but increase API usage costs.
-- **Temperature Setting**: Adjusts the randomness of responses. Higher values result in more diverse responses, while lower values result in more deterministic responses.
+- **Temperature Setting**: Adjusts the randomness of responses. Higher values produce more varied responses, while lower values make responses more predictable. AITuberKit omits temperature for OpenAI GPT-6 models even when reasoning effort is set to `none`. AITuberKit uses your saved value again when you switch back to a model that supports temperature.
 - **Maximum Number of Tokens**: Sets the maximum number of tokens for responses. This value varies depending on the AI model being used.
 
 ## Reasoning Mode

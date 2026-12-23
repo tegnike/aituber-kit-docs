@@ -7,7 +7,7 @@ The game commentary mode allows AI characters to provide real-time game commenta
 ![Game Commentary Mode Settings](/images/game-commentary_g7m4p.webp)
 
 ::: tip
-To use game commentary mode, you need to configure a multimodal AI model (with image recognition capability).
+Game commentary requires an AI model that accepts images. If you use a custom model, turn on **Use multimodal features** in **AI Settings**. While this option is off, a warning appears in **Game Commentary Mode Settings**.
 :::
 
 ## Game Commentary Mode
